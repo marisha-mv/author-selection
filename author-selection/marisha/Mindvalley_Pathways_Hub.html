@@ -1,0 +1,1616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindvalley Pathways - Expert Research Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #f8f9fa;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1rem;
+            opacity: 0.95;
+        }
+
+        .tabs {
+            background: white;
+            border-bottom: 2px solid #e1e8ed;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .tabs .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            gap: 0;
+        }
+
+        .tab-button {
+            padding: 1rem 2rem;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #6c757d;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            position: relative;
+        }
+
+        .tab-button:hover {
+            color: #667eea;
+            background: #f8f9fa;
+        }
+
+        .tab-button.active {
+            color: #667eea;
+            border-bottom-color: #667eea;
+            background: white;
+        }
+
+        .tab-button.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .tab-button.disabled:hover {
+            color: #6c757d;
+            background: transparent;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.5rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            border-radius: 12px;
+            margin-left: 0.5rem;
+            background: #ffc107;
+            color: #000;
+        }
+
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            border: 1px solid #e1e8ed;
+        }
+
+        h2 {
+            color: #667eea;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #667eea;
+        }
+
+        h3 {
+            color: #764ba2;
+            font-size: 1.4rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        h4 {
+            color: #495057;
+            font-size: 1.1rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #e1e8ed;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .highlight-box {
+            background: #f0f4ff;
+            border-left: 4px solid #667eea;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .highlight-box.success {
+            background: #d4edda;
+            border-left-color: #28a745;
+        }
+
+        .highlight-box.warning {
+            background: #fff3cd;
+            border-left-color: #ffc107;
+        }
+
+        .highlight-box.danger {
+            background: #f8d7da;
+            border-left-color: #dc3545;
+        }
+
+        .score-box {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin: 1rem 0;
+        }
+
+        .score-strong-yes {
+            background: #28a745;
+            color: white;
+        }
+
+        .score-yes {
+            background: #28a745;
+            color: white;
+        }
+
+        .score-maybe {
+            background: #ffc107;
+            color: #000;
+        }
+
+        .score-no {
+            background: #dc3545;
+            color: white;
+        }
+
+        ul, ol {
+            margin: 1rem 0;
+            padding-left: 2rem;
+        }
+
+        li {
+            margin: 0.5rem 0;
+        }
+
+        code {
+            background: #f4f4f4;
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 1.5rem;
+            border-radius: 8px;
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+
+        pre code {
+            background: none;
+            color: inherit;
+            padding: 0;
+        }
+
+        a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .expert-card {
+            background: white;
+            border: 2px solid #e1e8ed;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .expert-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .expert-card h4 {
+            margin-top: 0;
+            color: #667eea;
+        }
+
+        .stat {
+            display: inline-block;
+            background: #f0f4ff;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            margin: 0.5rem 0.5rem 0.5rem 0;
+            font-size: 0.9rem;
+        }
+
+        .stat strong {
+            color: #667eea;
+        }
+
+        .recommendation {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+            font-size: 1.1rem;
+        }
+
+        .recommendation strong {
+            font-size: 1.3rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .scorecard {
+            background: #f8f9fa;
+            border: 2px dashed #667eea;
+            padding: 2rem;
+            border-radius: 12px;
+            margin: 2rem 0;
+        }
+
+        .scorecard-section {
+            margin: 1.5rem 0;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            margin: 0.75rem 0;
+            padding: 0.5rem;
+            border-radius: 6px;
+            transition: background 0.2s ease;
+        }
+
+        .checkbox-item:hover {
+            background: #f0f4ff;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 1rem;
+            cursor: pointer;
+        }
+
+        .sources {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 12px;
+            margin-top: 3rem;
+        }
+
+        .sources h3 {
+            color: #495057;
+            margin-top: 0;
+        }
+
+        .sources ul {
+            columns: 2;
+            column-gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .tab-button {
+                padding: 0.75rem 1rem;
+                font-size: 0.9rem;
+            }
+
+            .content {
+                padding: 1rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+
+            .sources ul {
+                columns: 1;
+            }
+
+            table {
+                font-size: 0.85rem;
+            }
+
+            th, td {
+                padding: 0.75rem 0.5rem;
+            }
+        }
+
+        .coming-soon {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #6c757d;
+        }
+
+        .coming-soon-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .coming-soon h2 {
+            border: none;
+            color: #6c757d;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="container">
+            <h1>🚀 Mindvalley Pathways - Expert Research Hub</h1>
+            <p>Data-driven framework for identifying high-value outcomes and experts for $299 pathway memberships</p>
+        </div>
+    </div>
+
+    <div class="tabs">
+        <div class="container">
+            <button class="tab-button active" onclick="switchTab('research')">📊 Research</button>
+            <button class="tab-button" onclick="switchTab('framework')">✅ Framework</button>
+            <button class="tab-button disabled" onclick="switchTab('tool')">🤖 Tool<span class="badge">COMING SOON</span></button>
+        </div>
+    </div>
+
+    <div class="content">
+        <!-- RESEARCH TAB -->
+        <div id="research-tab" class="tab-content active">
+            <div class="card">
+                <h2>Executive Summary</h2>
+                <p><strong>Research Date:</strong> January 21, 2026 (Updated with Final Recommendations)</p>
+                <p><strong>Objective:</strong> Identify high-value outcomes for your 40s audience (60% women) based on actual Mindvalley conversion data</p>
+
+                <div class="recommendation">
+                    <strong>⭐ TOP 3 PRIORITY LAUNCHES</strong><br>
+                    1. <strong>Tara Swart</strong> - Neuroscience of Manifestation (TRENDING NOW - people love her)<br>
+                    2. <strong>Gary Brecka</strong> - Age Backwards Protocol (3M followers, perfect for 60% women audience)<br>
+                    3. <strong>Justin Welsh</strong> - $10M Solopreneur: No Headcount ($7M+ solo business proof)
+                </div>
+
+                <div class="highlight-box warning">
+                    <strong>Based on Your Data:</strong> Silva Method, Duality, Reagan Hillyer, 7 Figure Creator, AI with Vishen = WORK ✓<br>
+                    Everyday Bliss (anxiety), Breathwork, Face Yoga, Standalone Storytelling = DON'T WORK ✗
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Top Recommendations by Pathway</h2>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Pathway</th>
+                            <th>Recommended Outcome</th>
+                            <th>Expert</th>
+                            <th>Followers</th>
+                            <th>Market Data</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Longevity</strong></td>
+                            <td>Metabolic Health & Glucose Optimization</td>
+                            <td>Jessie Inchauspé (Glucose Goddess)</td>
+                            <td>6M IG</td>
+                            <td>FDA approved OTC CGM 2024; only 6.8% optimal metabolic health</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Longevity</strong></td>
+                            <td>Menopause Reversal & Hormone Health</td>
+                            <td>Dr. Mindy Pelz</td>
+                            <td>1M IG, 110M+ YT</td>
+                            <td>FDA reversed HRT warnings Nov 2025; 2026 inflection point</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Longevity</strong></td>
+                            <td>Age Backwards Protocol ⭐</td>
+                            <td><strong>Gary Brecka</strong></td>
+                            <td>3M IG</td>
+                            <td>Perfect for 60% women audience; peak earning years positioning</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Manifesting</strong></td>
+                            <td>Neuroscience of Manifestation ⭐⭐⭐</td>
+                            <td><strong>Tara Swart</strong></td>
+                            <td>MIT Sloan</td>
+                            <td>TRENDING NOW - people love her; neuroplasticity method</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Manifesting</strong></td>
+                            <td>Shadow Work for Self-Awareness</td>
+                            <td>Dr. Nicole LePera</td>
+                            <td>9M IG</td>
+                            <td>2.3B TikTok views; Gen Z/Millennial trend</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Manifesting</strong></td>
+                            <td>Human Design for Alignment</td>
+                            <td>Jenna Zoe</td>
+                            <td>323K IG</td>
+                            <td>Strong engagement, mainstream adoption</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Speaking & Influence</strong></td>
+                            <td>$10M Solopreneur (No Headcount) ⭐⭐⭐</td>
+                            <td><strong>Justin Welsh</strong></td>
+                            <td>650K LinkedIn</td>
+                            <td>$7M+ solo business; perfect for 40s career pivoters; 82% earn MORE</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Speaking & Influence</strong></td>
+                            <td>Negotiation Skills</td>
+                            <td>Chris Voss (or similar)</td>
+                            <td>—</td>
+                            <td>Launching next month; perfect for peak earning years</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Speaking & Influence</strong></td>
+                            <td>Business Storytelling ⚠️</td>
+                            <td>Bundle only (not standalone)</td>
+                            <td>—</td>
+                            <td>Add as module to Pitch Deck, LinkedIn, Creator courses</td>
+                        </tr>
+                        <tr>
+                            <td><strong>AI & Entrepreneurship</strong></td>
+                            <td>Vibe Coding for Non-Coders</td>
+                            <td>Andrej Karpathy</td>
+                            <td>Active X/Twitter</td>
+                            <td>92% developer usage; Word of Year 2025</td>
+                        </tr>
+                        <tr>
+                            <td><strong>AI & Entrepreneurship</strong></td>
+                            <td>AI Agents & Automation</td>
+                            <td>Industry experts</td>
+                            <td>—</td>
+                            <td>$7.8B→$52B by 2030; 40% adoption by end 2026</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>📌 Key Updates & Audience Insights</h2>
+
+                <h3>Your 40s Audience (60% Women):</h3>
+                <ul>
+                    <li><strong>Peak earning years</strong> ($250K-300K+) - have money to invest</li>
+                    <li><strong>21% considering career change</strong> since COVID</li>
+                    <li><strong>82% of career changers earn MORE</strong> within 2 years</li>
+                    <li><strong>Sandwich generation</strong> - juggling kids' college + aging parents</li>
+                    <li><strong>Want:</strong> Meaning + Money, Career reinvention, Legacy, Work-life balance</li>
+                </ul>
+
+                <h3>What We Removed & Why:</h3>
+                <div class="highlight-box danger">
+                    <strong>❌ Face Yoga (Fumiko Takatsu)</strong><br>
+                    Removed because: Takes 3-6 months for results, YouTube solves it, not sellable for 40s audience, outcome too superficial
+                </div>
+                <div class="highlight-box warning">
+                    <strong>⚠️ Business Storytelling (Donald Miller)</strong><br>
+                    Changed to: Bundle only (not standalone) - Add as module to Pitch Deck, LinkedIn, Creator courses. People can "just read the book" for $20.
+                </div>
+
+                <h3>What We Added:</h3>
+                <div class="highlight-box success">
+                    <strong>✅ Tara Swart</strong> - MIT neuroscientist, TRENDING NOW, people love her<br>
+                    <strong>✅ Gary Brecka</strong> - Repositioned as "Age Backwards" (not generic biohacking) for 60% women audience<br>
+                    <strong>✅ Justin Welsh</strong> - $10M Solopreneur positioning, perfect for career pivoters
+                </div>
+
+                <h3>Launch Timeline:</h3>
+                <ul>
+                    <li><strong>Q2 2026:</strong> Tara Swart + Gary Brecka (Age Backwards)</li>
+                    <li><strong>Q3 2026:</strong> Justin Welsh ($10M Solopreneur)</li>
+                    <li><strong>Q4 2026:</strong> Menopause/Hormone Optimization (pair with Gary)</li>
+                </ul>
+
+                <p><em>📄 For full detailed recommendations, see: <strong>Mindvalley_Pathways_FINAL_Recommendations.md</strong></em></p>
+            </div>
+
+            <div class="card">
+                <h2>🏥 Longevity Pathway</h2>
+                <p><strong>Market Overview:</strong> $19.18B (2025) → $21.47B (2026) → $58.43B (2035) | CAGR: 11.9%</p>
+
+                <h3>OUTCOME 1: Metabolic Health & Glucose Optimization ⭐⭐⭐</h3>
+
+                <div class="highlight-box success">
+                    <strong>Why This is Valuable:</strong>
+                    <ul>
+                        <li>FDA approved first OTC CGM in 2024 = massive market opening</li>
+                        <li>Only <strong>6.8% of Americans have optimal metabolic health</strong> = 93.2% addressable market</li>
+                        <li>Withings + Abbott Lingo partnership (Q1 2026) making CGM consumer-accessible</li>
+                    </ul>
+                </div>
+
+                <div class="expert-card">
+                    <h4>Recommended Expert: Jessie Inchauspé (@glucosegoddess)</h4>
+                    <div class="stat"><strong>Instagram:</strong> 6M followers</div>
+                    <div class="stat"><strong>YouTube:</strong> 1.5M subscribers</div>
+                    <div class="stat"><strong>Book:</strong> NY Times Bestseller</div>
+                    <div class="stat"><strong>TV:</strong> 2025 UK Channel 4 show</div>
+                    <p><strong>Credibility:</strong> French science communicator, uses own CGM data, visual teaching method</p>
+                    <p><strong>Alternative:</strong> Dr. Casey Means (700K IG, Levels Co-founder, Stanford-trained)</p>
+                </div>
+
+                <h3>OUTCOME 2: Menopause Reversal & Hormone Optimization ⭐⭐⭐</h3>
+
+                <div class="highlight-box success">
+                    <strong>Why This is Valuable:</strong>
+                    <ul>
+                        <li><strong>FDA reversed HRT warnings (November 2025)</strong> = major regulatory shift</li>
+                        <li>Designated as <strong>2026 health inflection point</strong> by international health leaders</li>
+                        <li>Women starting HRT within 10 years of menopause: 50% ↓ cardiovascular disease, 35% ↓ Alzheimer's, 50-60% ↓ bone fractures</li>
+                    </ul>
+                </div>
+
+                <div class="expert-card">
+                    <h4>Recommended Expert: Dr. Mindy Pelz (@dr.mindypelz)</h4>
+                    <div class="stat"><strong>Instagram:</strong> 1M followers</div>
+                    <div class="stat"><strong>YouTube:</strong> 110M+ views</div>
+                    <div class="stat"><strong>Books:</strong> NY Times Bestseller "Fast Like a Girl", "Eat Like a Girl"</div>
+                    <div class="stat"><strong>Podcast:</strong> "The Resetter Podcast" (top-ranked)</div>
+                    <p><strong>Expertise:</strong> Fasting protocols specific to menopause stages, hormone balance</p>
+                    <p><strong>Unique Angle:</strong> Combines fasting + hormone health (not just HRT)</p>
+                </div>
+
+                <h3>OUTCOME 3: Biohacking & Longevity Science ⭐⭐⭐</h3>
+
+                <div class="highlight-box success">
+                    <strong>Why This is Valuable:</strong>
+                    <ul>
+                        <li><strong>Market growth:</strong> $7.8B → $52B by 2030</li>
+                        <li><strong>Adoption:</strong> 41% growth in biohacking adoption (2026)</li>
+                        <li><strong>Longevity escape velocity:</strong> Expected within next decade</li>
+                    </ul>
+                </div>
+
+                <div class="expert-card">
+                    <h4>⭐ Recommended Expert: Gary Brecka (@garybrecka)</h4>
+                    <div class="stat"><strong>Instagram:</strong> 3M followers (MASSIVE!)</div>
+                    <div class="stat"><strong>Podcast:</strong> #1 Wellness Podcast</div>
+                    <div class="stat"><strong>Credentials:</strong> 20+ years mortality expert</div>
+                    <div class="stat"><strong>Company:</strong> The Ultimate Human</div>
+                    <p><strong>Unique Background:</strong> Predicted death using blood/genetic markers for life insurance industry</p>
+                    <p><strong>Philosophy:</strong> "Aging is the aggressive pursuit of comfort"</p>
+                    <p><strong>Why He's the Best:</strong> Largest following, unique credibility, proven brand, clear methodology</p>
+                    <div class="recommendation">
+                        <strong>DECISION:</strong> Sign Gary Brecka - perfect fit, 3M followers, established authority
+                    </div>
+                </div>
+
+                <h3>OUTCOME 4: Face Yoga & Natural Face Lifting</h3>
+
+                <div class="highlight-box">
+                    <strong>Market Data:</strong> 3 billion TikTok views for #FaceYoga
+                    <br><strong>Note:</strong> Limited scientific backing, but strong social proof
+                </div>
+
+                <div class="expert-card">
+                    <h4>Recommended Expert: Fumiko Takatsu (@faceyogamethod)</h4>
+                    <div class="stat"><strong>Instagram:</strong> 739K followers</div>
+                    <p><strong>Credibility:</strong> Creator of original Face Yoga Method</p>
+                    <p><strong>Alternative:</strong> Koko Hayashi (487K IG, Kardashians' instructor)</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>✨ Manifesting Pathway</h2>
+                <p><strong>Market Overview:</strong> 2026 shift from material goals → alignment, peace, clarity, intentional living</p>
+
+                <h3>OUTCOME 1: Shadow Work for Self-Awareness ⭐⭐⭐</h3>
+
+                <div class="highlight-box success">
+                    <strong>Why This is Valuable:</strong>
+                    <ul>
+                        <li><strong>2.3 billion TikTok views</strong> (#shadowwork hashtag)</li>
+                        <li>Particularly popular with <strong>Gen Z and Millennials</strong></li>
+                        <li>Addresses root causes vs. surface-level manifestation</li>
+                    </ul>
+                </div>
+
+                <div class="expert-card">
+                    <h4>Recommended Expert: Dr. Nicole LePera (@the.holistic.psychologist)</h4>
+                    <div class="stat"><strong>Instagram:</strong> 9M followers (MASSIVE!)</div>
+                    <div class="stat"><strong>Total reach:</strong> 12M+ across all platforms</div>
+                    <div class="stat"><strong>Book:</strong> "How to Do the Work" (bestseller)</div>
+                    <p><strong>Credentials:</strong> Licensed psychologist</p>
+                    <p><strong>Growth:</strong> 2M (early years) → 6.6M (2023) → 9M (2026) = consistent trajectory</p>
+                    <p><strong>Why She's Perfect:</strong> Largest following of ANY manifesting expert, bridges psychology + spirituality</p>
+                </div>
+
+                <h3>OUTCOME 2: Human Design for Personal Alignment</h3>
+
+                <div class="expert-card">
+                    <h4>Recommended Expert: Jenna Zoe</h4>
+                    <div class="stat"><strong>Instagram:</strong> @humandesign (323K) + @jennazoe (141K)</div>
+                    <div class="stat"><strong>App:</strong> My Human Design (millions of downloads)</div>
+                    <p><strong>Achievement:</strong> Made Human Design accessible to mainstream</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🎤 Speaking & Influence Pathway</h2>
+                <p><strong>Market Overview:</strong> Storytelling = core 2026 competency (261% engagement increase), LinkedIn interactions up 20%+</p>
+
+                <h3>OUTCOME 1: LinkedIn Personal Branding ⭐⭐⭐</h3>
+
+                <div class="highlight-box success">
+                    <strong>Why This is Valuable:</strong>
+                    <ul>
+                        <li><strong>20%+ increase in LinkedIn interactions</strong> (2024-2026)</li>
+                        <li>Clear ROI: Personal branding → clients, jobs, speaking gigs</li>
+                        <li>Proven monetization path (experts made millions)</li>
+                    </ul>
+                </div>
+
+                <div class="expert-card">
+                    <h4>Recommended Expert: Austin Belcak</h4>
+                    <div class="stat"><strong>LinkedIn:</strong> 1.3M followers</div>
+                    <p><strong>Achievement:</strong> Ranked alongside Bill Gates, Satya Nadella</p>
+                    <p><strong>Company:</strong> Cultivated Culture</p>
+
+                    <p><strong>Alternative: Justin Welsh</strong></p>
+                    <div class="stat"><strong>LinkedIn:</strong> 650K+ followers</div>
+                    <div class="stat"><strong>Revenue:</strong> $7M+ from content alone</div>
+                    <p><strong>Achievement:</strong> #1 Global LinkedIn Thought Leader 5x, 900M+ content views</p>
+                </div>
+
+                <h3>OUTCOME 2: Business Storytelling ⭐⭐</h3>
+
+                <div class="highlight-box success">
+                    <strong>Market Data:</strong> Stories increase engagement <strong>261%</strong> | "Year of Leadership Storytelling" (2026)
+                </div>
+
+                <div class="expert-card">
+                    <h4>Recommended Expert: Donald Miller (@donaldmiller)</h4>
+                    <div class="stat"><strong>Instagram:</strong> 534K followers</div>
+                    <div class="stat"><strong>Book:</strong> "Building a StoryBrand" (900K+ business leaders)</div>
+                    <div class="stat"><strong>Updated:</strong> "StoryBrand 2.0" (Jan 2025) with AI</div>
+                    <p><strong>Framework:</strong> Customer as hero, brand as guide (proven methodology)</p>
+                </div>
+
+                <h3>OUTCOME 3: Articulation & Communication Mastery</h3>
+
+                <div class="expert-card">
+                    <h4>Recommended Expert: Vinh Giang</h4>
+                    <div class="stat"><strong>Reach:</strong> Tens of millions across social media</div>
+                    <div class="stat"><strong>Company:</strong> STAGE Academy</div>
+                    <p><strong>Courses:</strong> 13+ hours, 120+ videos, 7 modules</p>
+                    <p><strong>Unique:</strong> Uses magic background to teach communication</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>🤖 AI & Entrepreneurship Pathway</h2>
+                <p><strong>Market Overview:</strong> Vibe coding 92% adoption, Agentic AI $7.8B→$52B by 2030</p>
+
+                <h3>OUTCOME 1: Vibe Coding for Non-Coders ⭐⭐⭐</h3>
+
+                <div class="highlight-box success">
+                    <strong>Why This is Valuable:</strong>
+                    <ul>
+                        <li><strong>Collins Dictionary Word of the Year 2025</strong></li>
+                        <li><strong>92% daily usage</strong> among US developers</li>
+                        <li><strong>41% of all code is now AI-generated</strong> (256B lines in 2024)</li>
+                        <li><strong>87% of Fortune 500 companies</strong> using AI coding tools</li>
+                    </ul>
+                </div>
+
+                <div class="expert-card">
+                    <h4>Recommended Expert: Andrej Karpathy</h4>
+                    <div class="stat"><strong>Platform:</strong> Active on X/Twitter (@karpathy)</div>
+                    <div class="stat"><strong>Credentials:</strong> OpenAI co-founder, former Tesla AI leader</div>
+                    <div class="stat"><strong>Achievement:</strong> Coined the term "vibe coding" (Feb 2025)</div>
+                    <p><strong>New Venture:</strong> Starting Eureka Labs (AI + Education company)</p>
+                    <p><strong>Why Perfect:</strong> Created the term = ultimate authority, top-tier credentials, launching education company</p>
+                </div>
+
+                <h3>OUTCOME 2: AI Agents & Workflow Automation ⭐⭐⭐</h3>
+
+                <div class="highlight-box success">
+                    <strong>Market Data:</strong>
+                    <ul>
+                        <li>$7.8B → $52B by 2030 (46%+ CAGR)</li>
+                        <li>Gartner: <strong>40% of enterprise apps will have AI agents by end of 2026</strong> (up from <5% in 2025)</li>
+                        <li>Hyper-automation: $249B by 2032</li>
+                    </ul>
+                </div>
+
+                <h3>OUTCOME 3: Prompt Engineering for Business ⭐⭐</h3>
+
+                <div class="highlight-box">
+                    <strong>Market Data:</strong>
+                    <ul>
+                        <li>$1.52B market in 2026, growing 32.10% CAGR</li>
+                        <li><strong>56% wage premium</strong> for AI/prompt engineering skills</li>
+                        <li>Freelance "Orchestrators" earn <strong>$150-350/hour</strong></li>
+                        <li>Enterprise roles: <strong>$180K-240K base salary</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Current Candidates Evaluation</h2>
+
+                <div class="expert-card">
+                    <h4>✅ Gary Brecka - STRONG YES</h4>
+                    <div class="score-box score-strong-yes">Score: 83/100</div>
+                    <p><strong>Pathway:</strong> Longevity (perfect fit)</p>
+                    <p><strong>Followers:</strong> 3M Instagram (highest of all candidates)</p>
+                    <p><strong>Outcome:</strong> Health optimization, anti-aging, longevity protocols (very clear)</p>
+                    <div class="recommendation">
+                        <strong>RECOMMENDATION:</strong> SIGN IMMEDIATELY - Best fit of all current candidates
+                    </div>
+                </div>
+
+                <div class="expert-card">
+                    <h4>⚠️ Roxie Nafousi - PASS</h4>
+                    <div class="score-box score-maybe">Score: 62/100</div>
+                    <p><strong>Pathway:</strong> Manifesting (fits)</p>
+                    <p><strong>Followers:</strong> 442K Instagram</p>
+                    <p><strong>Issue:</strong> Not differentiated from existing content (Reagan Hillyer). Mainstream approach.</p>
+                    <div class="highlight-box warning">
+                        <strong>RECOMMENDATION:</strong> PASS unless you want entry-level manifesting
+                    </div>
+                </div>
+
+                <div class="expert-card">
+                    <h4>❌ Zen Samurai - PASS</h4>
+                    <div class="score-box score-no">Score: N/A</div>
+                    <p><strong>Pathway:</strong> None (doesn't fit existing)</p>
+                    <p><strong>Followers:</strong> 239K Instagram</p>
+                    <p><strong>Issue:</strong> Would need new pillar. Lower following. No clear transformation.</p>
+                    <div class="highlight-box danger">
+                        <strong>RECOMMENDATION:</strong> PASS - Doesn't fit strategy
+                    </div>
+                </div>
+
+                <div class="expert-card">
+                    <h4>❌ Prince EA - PASS</h4>
+                    <div class="score-box score-no">Score: 31/100</div>
+                    <p><strong>Pathway:</strong> None (doesn't fit existing)</p>
+                    <p><strong>Followers:</strong> 2.4M Instagram, 27M total</p>
+                    <p><strong>Issue:</strong> No teachable methodology. Topics too scattered. Great motivator but not transformation teacher.</p>
+                    <div class="highlight-box danger">
+                        <strong>RECOMMENDATION:</strong> PASS - Better for one-off keynote, not $299 pathway
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>Key Insights for Pathway Success</h2>
+
+                <h3>🎯 Highest ROI Opportunities</h3>
+
+                <div class="highlight-box success">
+                    <strong>Tier 1: Launch First</strong>
+                    <ol>
+                        <li><strong>Metabolic Health/CGM</strong> - FDA timing, 93.2% addressable market</li>
+                        <li><strong>Menopause Optimization</strong> - FDA reversal Nov 2025, 2026 inflection point</li>
+                        <li><strong>Gary Brecka Longevity</strong> - 3M followers, proven brand</li>
+                        <li><strong>Vibe Coding</strong> - Word of Year 2025, 92% adoption</li>
+                    </ol>
+                </div>
+
+                <div class="highlight-box">
+                    <strong>Tier 2: Strong Follow-Up</strong>
+                    <ol start="5">
+                        <li>AI Agents/Automation - $52B by 2030, 40% enterprise adoption</li>
+                        <li>LinkedIn Personal Branding - 20%+ growth, clear monetization</li>
+                        <li>Shadow Work - 2.3B TikTok views, 9M follower expert</li>
+                        <li>Business Storytelling - 261% engagement lift, 900K+ users</li>
+                    </ol>
+                </div>
+
+                <h3>💰 Pain Points with Highest Willingness to Pay</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Pain Points</th>
+                            <th>Why They Pay</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Health/Longevity</strong></td>
+                            <td>Reverse aging, lose weight, live longer, look younger</td>
+                            <td>People pay most for health & avoiding death</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Career/Money</strong></td>
+                            <td>LinkedIn branding, vibe coding, AI agents, storytelling</td>
+                            <td>Direct ROI: earn more, get promoted, save costs</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Personal Transform</strong></td>
+                            <td>Shadow work, human design, purpose</td>
+                            <td>Identity shift = invaluable to right audience</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>✅ Expert Selection Success Criteria</h3>
+
+                <div class="highlight-box">
+                    <strong>Must Have:</strong>
+                    <ul>
+                        <li>✓ 300K+ engaged followers</li>
+                        <li>✓ Clear methodology/framework</li>
+                        <li>✓ Existing monetization (books, courses)</li>
+                        <li>✓ Specific outcome (not vague inspiration)</li>
+                        <li>✓ 2026 relevance (trending now)</li>
+                    </ul>
+                    <strong>Nice to Have:</strong>
+                    <ul>
+                        <li>Multiple platforms (podcast, YouTube, Instagram)</li>
+                        <li>Recent book/media (current momentum)</li>
+                        <li>Corporate clients (B2B validation)</li>
+                        <li>Unique credibility marker (Stanford, OpenAI, etc.)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sources">
+                <h3>📚 Research Sources</h3>
+                <p><em>All data collected January 21, 2026</em></p>
+                <ul>
+                    <li><a href="https://meetglimpse.com/trends/" target="_blank">Top Trends of 2026 – Glimpse</a></li>
+                    <li><a href="https://honehealth.com/edge/longevity-trends/" target="_blank">26 Longevity Trends That Will Define 2026</a></li>
+                    <li><a href="https://www.globalgrowthinsights.com/market-reports/longevity-and-anti-aging-drugs-117260" target="_blank">Longevity and Anti-Aging Drugs Market</a></li>
+                    <li><a href="https://www.nature.com/articles/s41586-025-09925-9" target="_blank">Foundation Model for CGM Data | Nature</a></li>
+                    <li><a href="https://www.statnews.com/2025/11/10/fda-reverses-hormone-warning-menopause-health/" target="_blank">FDA Reverses Hormone Therapy Warning</a></li>
+                    <li><a href="https://mondo.com/insights/why-storytelling-is-showing-up-everywhere-in-2026-job-descriptions/" target="_blank">Storytelling in 2026 Job Descriptions</a></li>
+                    <li><a href="https://www.secondtalent.com/resources/vibe-coding-statistics/" target="_blank">Top Vibe Coding Statistics & Trends</a></li>
+                    <li><a href="https://cloud.google.com/resources/content/ai-agent-trends-2026" target="_blank">AI Agent Trends 2026 | Google Cloud</a></li>
+                    <li><a href="https://influencers.feedspot.com/manifestation_instagram_influencers/" target="_blank">Top 60 Manifestation Influencers</a></li>
+                    <li><a href="https://influencers.feedspot.com/face_yoga_instagram_influencers/" target="_blank">Top 30 Face Yoga Influencers</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- FRAMEWORK TAB -->
+        <div id="framework-tab" class="tab-content">
+            <div class="card">
+                <h2>Expert Evaluation Framework</h2>
+                <p><strong>Purpose:</strong> Audit any expert/outcome to determine if they're a fit for $299 Pathway membership</p>
+            </div>
+
+            <div class="card">
+                <h2>⚡ Quick Start: The 5-Question Test</h2>
+                <p><em>Before doing full evaluation, answer these 5 questions:</em></p>
+
+                <div class="scorecard">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="q1">
+                        <label for="q1"><strong>1. Do they have 300K+ engaged followers on at least one platform?</strong><br>
+                        <span style="color: #6c757d; font-size: 0.9rem;">YES → Continue | NO → Pass (unless extraordinary credentials)</span></label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="q2">
+                        <label for="q2"><strong>2. Do they have a clear, specific outcome they teach?</strong><br>
+                        <span style="color: #6c757d; font-size: 0.9rem;">YES → Continue | NO → Pass (motivational speakers don't work)</span></label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="q3">
+                        <label for="q3"><strong>3. Have they already monetized this outcome (book/course/program)?</strong><br>
+                        <span style="color: #6c757d; font-size: 0.9rem;">YES → Continue | NO → Yellow flag (unproven commercial viability)</span></label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="q4">
+                        <label for="q4"><strong>4. Does this outcome fit one of our 4 pathways?</strong><br>
+                        <span style="color: #6c757d; font-size: 0.9rem;">(Manifesting, Longevity, Speaking & Influence, AI & Entrepreneurship)<br>
+                        YES → Continue | NO → Pass (unless creating new pathway)</span></label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="q5">
+                        <label for="q5"><strong>5. Is this topic trending UP in 2026, not down?</strong><br>
+                        <span style="color: #6c757d; font-size: 0.9rem;">YES → Continue | NO → Pass (don't bet on declining trends)</span></label>
+                    </div>
+                </div>
+
+                <div class="highlight-box success">
+                    <strong>✅ If all 5 = YES → Do full evaluation below</strong><br>
+                    <strong>❌ If any = NO → Pass on this expert</strong>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📊 Expert Evaluation Scorecard (100 Points Total)</h2>
+
+                <div class="scorecard-section">
+                    <h3>SECTION 1: Audience Size & Reach (Max 25 points)</h3>
+
+                    <h4>Instagram Followers:</h4>
+                    <ul>
+                        <li>5M+ followers = 10 points</li>
+                        <li>1M-5M followers = 8 points</li>
+                        <li>500K-1M followers = 6 points</li>
+                        <li>300K-500K followers = 4 points</li>
+                        <li>100K-300K followers = 2 points</li>
+                        <li>&lt;100K followers = 0 points</li>
+                    </ul>
+
+                    <h4>Additional Platform Strength (Choose highest):</h4>
+                    <ul>
+                        <li>YouTube 1M+ subscribers = 5 points</li>
+                        <li>LinkedIn 500K+ followers = 5 points</li>
+                        <li>TikTok 2M+ followers = 5 points</li>
+                        <li>Podcast in Top 100 = 5 points</li>
+                        <li>YouTube 500K-1M subscribers = 3 points</li>
+                        <li>LinkedIn 100K-500K followers = 3 points</li>
+                        <li>TikTok 1M-2M followers = 3 points</li>
+                        <li>No significant second platform = 0 points</li>
+                    </ul>
+
+                    <h4>Total Reach Across Platforms:</h4>
+                    <ul>
+                        <li>10M+ total = 5 points</li>
+                        <li>5M-10M total = 3 points</li>
+                        <li>1M-5M total = 2 points</li>
+                        <li>&lt;1M total = 0 points</li>
+                    </ul>
+
+                    <h4>Engagement Quality:</h4>
+                    <ul>
+                        <li>High engagement (5%+ rate, quality comments) = 5 points</li>
+                        <li>Medium engagement (2-5% rate) = 3 points</li>
+                        <li>Low engagement (bought followers, spam) = 0 points ❌ RED FLAG</li>
+                    </ul>
+
+                    <p><strong>Section 1 Total: _____ / 25 points</strong></p>
+                </div>
+
+                <div class="scorecard-section">
+                    <h3>SECTION 2: Expertise & Credibility (Max 20 points)</h3>
+
+                    <h4>Professional Credentials:</h4>
+                    <ul>
+                        <li>PhD, MD, or equivalent terminal degree = 5 points</li>
+                        <li>Stanford/Harvard/MIT/Tier 1 institution = 5 points</li>
+                        <li>Major tech company (OpenAI, Tesla, Google) = 5 points</li>
+                        <li>15+ years in field = 4 points</li>
+                        <li>10-15 years in field = 3 points</li>
+                        <li>5-10 years in field = 2 points</li>
+                        <li>&lt;5 years in field = 1 point</li>
+                        <li>No relevant credentials = 0 points</li>
+                    </ul>
+
+                    <h4>Industry Recognition:</h4>
+                    <ul>
+                        <li>Awards, "Top X Expert" designations = 3 points</li>
+                        <li>Featured in major media (NYT, Forbes, TED) = 3 points</li>
+                        <li>Cited by other experts/thought leaders = 2 points</li>
+                        <li>None of the above = 0 points</li>
+                    </ul>
+
+                    <h4>Unique Authority Marker:</h4>
+                    <ul>
+                        <li>Invented/coined the term or methodology = 5 points</li>
+                        <li>First/only person with unique background = 4 points</li>
+                        <li>Created widely-adopted framework = 3 points</li>
+                        <li>Strong but not unique credentials = 2 points</li>
+                        <li>Generic expertise = 0 points</li>
+                    </ul>
+
+                    <p><strong>Section 2 Total: _____ / 20 points</strong></p>
+                </div>
+
+                <div class="scorecard-section">
+                    <h3>SECTION 3: Outcome Clarity (Max 20 points)</h3>
+
+                    <h4>Is the outcome specific and measurable?</h4>
+                    <ul>
+                        <li>Very specific (e.g., "reduce fine lines with face yoga") = 10 points</li>
+                        <li>Somewhat specific (e.g., "improve health") = 5 points</li>
+                        <li>Vague (e.g., "find your purpose" or "be inspired") = 0 points</li>
+                    </ul>
+
+                    <h4>Is there a clear methodology/framework?</h4>
+                    <ul>
+                        <li>Named system/framework (e.g., "7 Steps to Manifest") = 5 points</li>
+                        <li>Clear process but unnamed = 3 points</li>
+                        <li>No clear system, just inspiration = 0 points ❌ RED FLAG</li>
+                    </ul>
+
+                    <h4>Is the outcome teachable to others?</h4>
+                    <ul>
+                        <li>Yes, they already teach courses/certifications = 5 points</li>
+                        <li>Yes, but haven't formalized teaching yet = 3 points</li>
+                        <li>No, it's about their personal story/performance = 0 points ❌ RED FLAG</li>
+                    </ul>
+
+                    <p><strong>Section 3 Total: _____ / 20 points</strong></p>
+                </div>
+
+                <div class="scorecard-section">
+                    <h3>SECTION 4: Commercial Validation (Max 15 points)</h3>
+
+                    <h4>Existing Monetization:</h4>
+                    <ul>
+                        <li>Bestselling book (NYT, WSJ, Sunday Times) = 5 points</li>
+                        <li>Published book (not bestseller) = 3 points</li>
+                        <li>No book = 0 points</li>
+                    </ul>
+
+                    <h4>Course/Program Success:</h4>
+                    <ul>
+                        <li>Established course/program with public success metrics = 5 points</li>
+                        <li>Course/program exists but no public metrics = 3 points</li>
+                        <li>No course/program = 0 points</li>
+                    </ul>
+
+                    <h4>Corporate/B2B Clients:</h4>
+                    <ul>
+                        <li>Works with Fortune 500 companies = 3 points</li>
+                        <li>Works with established companies = 2 points</li>
+                        <li>Only B2C = 0 points</li>
+                    </ul>
+
+                    <h4>Pricing Evidence:</h4>
+                    <ul>
+                        <li>Charges $5K+ for programs/coaching = 2 points</li>
+                        <li>Charges $1K-5K = 1 point</li>
+                        <li>Only low-ticket offers (&lt;$500) = 0 points</li>
+                    </ul>
+
+                    <p><strong>Section 4 Total: _____ / 15 points</strong></p>
+                </div>
+
+                <div class="scorecard-section">
+                    <h3>SECTION 5: Market Timing & Trends (Max 10 points)</h3>
+
+                    <h4>Is this topic trending UP in 2026?</h4>
+                    <ul>
+                        <li>Major upward trend, peak timing = 5 points</li>
+                        <li>Steady/growing trend = 3 points</li>
+                        <li>Flat trend = 1 point</li>
+                        <li>Declining trend = 0 points ❌ RED FLAG</li>
+                    </ul>
+
+                    <h4>Is there market data supporting demand?</h4>
+                    <ul>
+                        <li>Strong market data (billions in market size, high search volume) = 5 points</li>
+                        <li>Some market data = 3 points</li>
+                        <li>No market data = 0 points</li>
+                    </ul>
+
+                    <p><strong>Section 5 Total: _____ / 10 points</strong></p>
+                </div>
+
+                <div class="scorecard-section">
+                    <h3>SECTION 6: Pathway Fit (Max 10 points)</h3>
+
+                    <h4>Does this outcome fit one of our 4 pathways?</h4>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="path1">
+                        <label for="path1">Manifesting Pathway (manifestation, spirituality, alignment, purpose)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="path2">
+                        <label for="path2">Longevity Pathway (health, biohacking, anti-aging, wellness)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="path3">
+                        <label for="path3">Speaking & Influence Pathway (communication, personal branding, storytelling)</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="path4">
+                        <label for="path4">AI & Entrepreneurship Pathway (AI tools, automation, coding, business)</label>
+                    </div>
+
+                    <h4>Fit Strength:</h4>
+                    <ul>
+                        <li>Perfect fit, clearly belongs in pathway = 10 points</li>
+                        <li>Could fit but requires some stretching = 5 points</li>
+                        <li>Doesn't fit any existing pathway = 0 points ❌ RED FLAG</li>
+                    </ul>
+
+                    <p><strong>Section 6 Total: _____ / 10 points</strong></p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📈 Decision Matrix</h2>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Total Score</th>
+                            <th>Decision</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: #d4edda;">
+                            <td><strong>85-100 points</strong></td>
+                            <td><div class="score-box score-strong-yes" style="display: inline-block; font-size: 1rem; padding: 0.3rem 0.8rem;">STRONG YES</div></td>
+                            <td>Ideal candidate - Sign immediately. Move fast before competitors do.</td>
+                        </tr>
+                        <tr style="background: #d4edda;">
+                            <td><strong>70-84 points</strong></td>
+                            <td><div class="score-box score-yes" style="display: inline-block; font-size: 1rem; padding: 0.3rem 0.8rem;">YES</div></td>
+                            <td>Strong candidate - Proceed with negotiations. Address low-scoring sections in contract.</td>
+                        </tr>
+                        <tr style="background: #fff3cd;">
+                            <td><strong>55-69 points</strong></td>
+                            <td><div class="score-box score-maybe" style="display: inline-block; font-size: 1rem; padding: 0.3rem 0.8rem;">MAYBE</div></td>
+                            <td>Requires discussion - Bring to team meeting. May work if strategic need.</td>
+                        </tr>
+                        <tr style="background: #f8d7da;">
+                            <td><strong>40-54 points</strong></td>
+                            <td><div class="score-box score-no" style="display: inline-block; font-size: 1rem; padding: 0.3rem 0.8rem;">PROBABLY NO</div></td>
+                            <td>Weak candidate - Multiple red flags. Only proceed if extraordinary circumstances.</td>
+                        </tr>
+                        <tr style="background: #f8d7da;">
+                            <td><strong>0-39 points</strong></td>
+                            <td><div class="score-box score-no" style="display: inline-block; font-size: 1rem; padding: 0.3rem 0.8rem;">NO</div></td>
+                            <td>Not a fit - Too many missing success factors. Don't waste time negotiating.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>🚨 RED FLAGS (Automatic Disqualifiers)</h2>
+                <p><strong>If ANY of these are true, PASS regardless of score:</strong></p>
+
+                <div class="highlight-box danger">
+                    <ul>
+                        <li>❌ <strong>Fake followers</strong> - Low engagement (&lt;1%), spam comments, sudden follower spikes</li>
+                        <li>❌ <strong>No teachable methodology</strong> - Just inspirational speaker with no framework</li>
+                        <li>❌ <strong>Declining trend</strong> - Topic is dying out, not growing</li>
+                        <li>❌ <strong>Controversial/scandal</strong> - Active scandals, lawsuits, ethical issues</li>
+                        <li>❌ <strong>No commercial proof</strong> - Never sold anything successfully (unproven concept)</li>
+                        <li>❌ <strong>Doesn't fit pathway</strong> - Would require creating entirely new pathway</li>
+                        <li>❌ <strong>Vague outcome</strong> - Can't articulate specific transformation ("inspiration" isn't an outcome)</li>
+                        <li>❌ <strong>Competing interests</strong> - Already locked into exclusive deals with competitors</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📋 Example Evaluations</h2>
+
+                <h3>Example 1: Gary Brecka</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Section</th>
+                            <th>Score</th>
+                            <th>Max</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1. Audience Size & Reach</td>
+                            <td>23</td>
+                            <td>25</td>
+                        </tr>
+                        <tr>
+                            <td>2. Expertise & Credibility</td>
+                            <td>11</td>
+                            <td>20</td>
+                        </tr>
+                        <tr>
+                            <td>3. Outcome Clarity</td>
+                            <td>20</td>
+                            <td>20</td>
+                        </tr>
+                        <tr>
+                            <td>4. Commercial Validation</td>
+                            <td>9</td>
+                            <td>15</td>
+                        </tr>
+                        <tr>
+                            <td>5. Market Timing & Trends</td>
+                            <td>10</td>
+                            <td>10</td>
+                        </tr>
+                        <tr>
+                            <td>6. Pathway Fit</td>
+                            <td>10</td>
+                            <td>10</td>
+                        </tr>
+                        <tr style="background: #d4edda; font-weight: bold;">
+                            <td>TOTAL</td>
+                            <td>83</td>
+                            <td>100</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="score-box score-yes">STRONG YES - Sign Immediately</div>
+                <p><strong>Decision:</strong> Ideal candidate for Longevity Pathway. Perfect fit with massive following and proven brand.</p>
+
+                <h3>Example 2: Prince EA</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Section</th>
+                            <th>Score</th>
+                            <th>Max</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1. Audience Size & Reach</td>
+                            <td>22</td>
+                            <td>25</td>
+                        </tr>
+                        <tr>
+                            <td>2. Expertise & Credibility</td>
+                            <td>6</td>
+                            <td>20</td>
+                        </tr>
+                        <tr style="background: #f8d7da;">
+                            <td>3. Outcome Clarity</td>
+                            <td>0 ❌</td>
+                            <td>20</td>
+                        </tr>
+                        <tr>
+                            <td>4. Commercial Validation</td>
+                            <td>2</td>
+                            <td>15</td>
+                        </tr>
+                        <tr>
+                            <td>5. Market Timing & Trends</td>
+                            <td>1</td>
+                            <td>10</td>
+                        </tr>
+                        <tr style="background: #f8d7da;">
+                            <td>6. Pathway Fit</td>
+                            <td>0 ❌</td>
+                            <td>10</td>
+                        </tr>
+                        <tr style="background: #f8d7da; font-weight: bold;">
+                            <td>TOTAL</td>
+                            <td>31</td>
+                            <td>100</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="score-box score-no">NO - Pass</div>
+                <p><strong>Decision:</strong> Do not sign - No methodology, no clear outcome, doesn't fit pathways. Good for keynote, not pathway program.</p>
+
+                <h3>Example 3: Roxie Nafousi</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Section</th>
+                            <th>Score</th>
+                            <th>Max</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1. Audience Size & Reach</td>
+                            <td>10</td>
+                            <td>25</td>
+                        </tr>
+                        <tr>
+                            <td>2. Expertise & Credibility</td>
+                            <td>6</td>
+                            <td>20</td>
+                        </tr>
+                        <tr>
+                            <td>3. Outcome Clarity</td>
+                            <td>15</td>
+                            <td>20</td>
+                        </tr>
+                        <tr>
+                            <td>4. Commercial Validation</td>
+                            <td>15</td>
+                            <td>15</td>
+                        </tr>
+                        <tr>
+                            <td>5. Market Timing & Trends</td>
+                            <td>6</td>
+                            <td>10</td>
+                        </tr>
+                        <tr>
+                            <td>6. Pathway Fit</td>
+                            <td>10</td>
+                            <td>10</td>
+                        </tr>
+                        <tr style="background: #fff3cd; font-weight: bold;">
+                            <td>TOTAL</td>
+                            <td>62</td>
+                            <td>100</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="score-box score-maybe">MAYBE - Requires Discussion</div>
+                <p><strong>Decision:</strong> Viable but not differentiated. You already have Reagan Hillyer for manifestation. Only sign if you want more mainstream offering.</p>
+            </div>
+
+            <div class="card">
+                <h2>🔄 Step-by-Step Evaluation Process</h2>
+
+                <h3>PHASE 1: Initial Screen (5 minutes)</h3>
+                <ol>
+                    <li><strong>Find their Instagram account</strong>
+                        <ul>
+                            <li>Note follower count</li>
+                            <li>Check if engagement looks real (read comments, check likes)</li>
+                            <li>Red flag if &lt;1% engagement rate</li>
+                        </ul>
+                    </li>
+                    <li><strong>Check bio and recent posts</strong>
+                        <ul>
+                            <li>What do they teach?</li>
+                            <li>Is it clear from their content?</li>
+                            <li>Do they have link to website/course?</li>
+                        </ul>
+                    </li>
+                    <li><strong>Google their name</strong>
+                        <ul>
+                            <li>Check Google Trends for their name + topic</li>
+                            <li>Look for news, media mentions</li>
+                            <li>Find their website</li>
+                        </ul>
+                    </li>
+                    <li><strong>Answer the 5-Question Test</strong>
+                        <ul>
+                            <li>If any answer is NO → Stop here, pass on expert</li>
+                        </ul>
+                    </li>
+                </ol>
+
+                <h3>PHASE 2: Deep Dive (20-30 minutes)</h3>
+                <ol start="5">
+                    <li><strong>Research all platforms</strong> - YouTube, LinkedIn, TikTok, Podcast. Document all numbers.</li>
+                    <li><strong>Analyze their content themes</strong> - What topics do they cover most? Read/watch 3-5 recent posts.</li>
+                    <li><strong>Find commercial proof</strong> - Books? Courses? Clients? What do they charge?</li>
+                    <li><strong>Research market data</strong> - Google Trends, market size, social media hashtag growth.</li>
+                    <li><strong>Check for red flags</strong> - Google "[name] controversy" or "[name] scandal"</li>
+                </ol>
+
+                <h3>PHASE 3: Scoring & Decision (10 minutes)</h3>
+                <ol start="10">
+                    <li><strong>Complete the scorecard</strong> - Fill out all 6 sections honestly</li>
+                    <li><strong>Apply decision matrix</strong> - 85-100: Strong Yes, 70-84: Yes, etc.</li>
+                    <li><strong>Check for RED FLAGS</strong> - If any exist, override score and PASS</li>
+                    <li><strong>Write 1-paragraph recommendation</strong></li>
+                </ol>
+            </div>
+
+            <div class="card">
+                <h2>📝 Quick Reference: Expert Audit Template</h2>
+                <p><em>Copy this template for each new expert evaluation:</em></p>
+
+                <pre><code>EXPERT NAME: ___________________________
+DATE EVALUATED: _________________________
+
+QUICK SCREEN (5-Question Test):
+1. 300K+ followers? ☐ Yes ☐ No
+2. Clear specific outcome? ☐ Yes ☐ No
+3. Already monetized? ☐ Yes ☐ No
+4. Fits pathway? ☐ Yes ☐ No - Which: _________
+5. Topic trending up? ☐ Yes ☐ No
+
+If any NO, stop here: ☐ PASS
+
+SCORECARD:
+1. Audience & Reach: _____ / 25
+2. Expertise & Credibility: _____ / 20
+3. Outcome Clarity: _____ / 20
+4. Commercial Validation: _____ / 15
+5. Market Timing: _____ / 10
+6. Pathway Fit: _____ / 10
+
+TOTAL SCORE: _____ / 100
+
+DECISION:
+☐ STRONG YES (85-100)
+☐ YES (70-84)
+☐ MAYBE (55-69)
+☐ PROBABLY NO (40-54)
+☐ NO (0-39)
+
+RED FLAGS? ☐ Yes (List: ____________) ☐ No
+
+FINAL RECOMMENDATION:
+_________________________________________________
+_________________________________________________
+_________________________________________________
+
+NOTES:
+_________________________________________________
+_________________________________________________</code></pre>
+            </div>
+
+            <div class="card">
+                <h2>❓ Frequently Asked Questions</h2>
+
+                <h4>Q: What if someone scores high but doesn't fit any pathway?</h4>
+                <p><strong>A:</strong> Pass unless you're creating a new pathway. Don't force-fit experts into wrong pathways.</p>
+
+                <h4>Q: What if they have amazing credentials but low followers?</h4>
+                <p><strong>A:</strong> Low followers (&lt;300K) means no built-in audience = harder to sell. Only proceed if credentials are EXTRAORDINARY (Nobel Prize, invented the field, etc.)</p>
+
+                <h4>Q: What if they have huge following but no clear methodology?</h4>
+                <p><strong>A:</strong> Pass. Motivational speakers don't work for $299 pathways. You need teachable systems.</p>
+
+                <h4>Q: What if topic is great but we can't find the right expert?</h4>
+                <p><strong>A:</strong> Keep searching. Better to wait for right expert than sign wrong one.</p>
+
+                <h4>Q: Can we create a pathway with just 1-2 outcomes?</h4>
+                <p><strong>A:</strong> Not ideal. Aim for 4-6 strong outcomes per pathway for robust offering.</p>
+
+                <h4>Q: How do we verify follower counts are real?</h4>
+                <p><strong>A:</strong> Check engagement rate (likes + comments ÷ followers). Healthy = 2-5%+. Under 1% = likely fake followers.</p>
+
+                <h4>Q: What if they're trending now but might decline soon?</h4>
+                <p><strong>A:</strong> If trend is temporary fad (like a dance challenge), pass. If trend is structural shift (like AI adoption), pursue.</p>
+            </div>
+        </div>
+
+        <!-- TOOL TAB (Coming Soon) -->
+        <div id="tool-tab" class="tab-content">
+            <div class="card">
+                <div class="coming-soon">
+                    <div class="coming-soon-icon">🤖</div>
+                    <h2>Automated Expert Analysis Tool</h2>
+                    <p style="font-size: 1.1rem; margin: 1.5rem 0;">Coming soon - automated tool to analyze Instagram accounts</p>
+
+                    <div style="text-align: left; max-width: 600px; margin: 2rem auto;">
+                        <h3 style="color: #667eea; border: none;">Planned Features:</h3>
+                        <ul style="font-size: 1rem; line-height: 1.8;">
+                            <li>✓ Enter Instagram handle → get instant analysis</li>
+                            <li>✓ Auto-calculate follower count & engagement rate</li>
+                            <li>✓ Extract top 5 content topics</li>
+                            <li>✓ Identify top 10 most popular posts</li>
+                            <li>✓ Google Trends data for market timing</li>
+                            <li>✓ Preliminary pathway fit suggestion</li>
+                            <li>✓ Pre-filled scorecard sections</li>
+                        </ul>
+                    </div>
+
+                    <p style="margin-top: 2rem; color: #6c757d;">Use the <strong>Framework</strong> tab for manual evaluation until this tool is ready.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            // Don't switch to tool tab if it's disabled
+            if (tabName === 'tool') {
+                return;
+            }
+
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active class from all buttons
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.classList.remove('active');
+            });
+
+            // Show selected tab content
+            const selectedTab = document.getElementById(tabName + '-tab');
+            if (selectedTab) {
+                selectedTab.classList.add('active');
+            }
+
+            // Add active class to clicked button
+            const clickedButton = event.target.closest('.tab-button');
+            if (clickedButton) {
+                clickedButton.classList.add('active');
+            }
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
