@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindvalley Pathways - Expert Recommendations</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #f8f9fa;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+
+        .pathway {
+            background: white;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .pathway-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem 2rem;
+        }
+
+        .pathway-header h2 {
+            font-size: 1.8rem;
+            margin: 0;
+        }
+
+        .outcome {
+            border-bottom: 1px solid #e1e8ed;
+            padding: 2rem;
+        }
+
+        .outcome:last-child {
+            border-bottom: none;
+        }
+
+        .outcome-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 32px;
+            font-weight: 700;
+            margin-right: 1rem;
+        }
+
+        .outcome-title {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .expert-card {
+            background: #f8f9fa;
+            border-left: 4px solid #28a745;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .expert-card.confirmed {
+            border-left-color: #28a745;
+            background: #d4edda;
+        }
+
+        .expert-card.research {
+            border-left-color: #ffc107;
+            background: #fff3cd;
+        }
+
+        .expert-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .expert-stats {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 0.75rem 0;
+        }
+
+        .stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .stat-value {
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            margin-left: 1rem;
+        }
+
+        .badge-confirmed {
+            background: #28a745;
+            color: white;
+        }
+
+        .badge-urgent {
+            background: #dc3545;
+            color: white;
+        }
+
+        .badge-research {
+            background: #ffc107;
+            color: #000;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 1rem 1.5rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .highlight.urgent {
+            background: #f8d7da;
+            border-left-color: #dc3545;
+        }
+
+        .highlight.success {
+            background: #d4edda;
+            border-left-color: #28a745;
+        }
+
+        .summary-section {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .summary-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+
+        .summary-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #667eea;
+            display: block;
+        }
+
+        .summary-label {
+            font-size: 0.9rem;
+            color: #6c757d;
+            text-transform: uppercase;
+            margin-top: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .expert-stats {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Mindvalley Pathways - Expert Recommendations</h1>
+        <p>12 Outcomes Across 4 Pathways | For 40s Audience (60% Women)</p>
+        <p style="font-size: 1rem; margin-top: 0.5rem;">Updated: January 24, 2026</p>
+    </div>
+
+    <div class="container">
+        <!-- SUMMARY -->
+        <div class="summary-section">
+            <h2 style="color: #667eea; margin-bottom: 1rem;">Quick Summary</h2>
+            <div class="summary-grid">
+                <div class="summary-item">
+                    <span class="summary-number">12</span>
+                    <span class="summary-label">Total Outcomes</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-number">4</span>
+                    <span class="summary-label">Pathways</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-number">11</span>
+                    <span class="summary-label">Experts Identified</span>
+                </div>
+                <div class="summary-item">
+                    <span class="summary-number">45M+</span>
+                    <span class="summary-label">Combined Followers</span>
+                </div>
+            </div>
+
+            <div class="highlight urgent" style="margin-top: 2rem;">
+                <strong>🚨 URGENT:</strong> Liz Tenuto (book launched Jan 20, 2026) & Emma Grede (book launching April 2026) - Strike while momentum is hot!
+            </div>
+        </div>
+
+        <!-- MANIFESTING PATHWAY -->
+        <div class="pathway">
+            <div class="pathway-header">
+                <h2>✨ MANIFESTING PATHWAY (4 Outcomes)</h2>
+            </div>
+
+            <div class="outcome">
+                <div class="outcome-title">
+                    <span class="outcome-number">1</span>
+                    Neuroscience of Manifestation
+                    <span class="badge badge-confirmed">✅ CONFIRMED</span>
+                </div>
+                <div class="expert-card confirmed">
+                    <div class="expert-name">Dr. Tara Swart</div>
+                    <div class="expert-stats">
+                        <div class="stat">
+                            <span class="stat-label">Credentials:</span>
+                            <span class="stat-value">MIT Sloan, Neuroscientist</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Book:</span>
+                            <span class="stat-value">"The Source"</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Status:</span>
+                            <span class="stat-value">TRENDING NOW</span>
+                        </div>
+                    </div>
+                    <p style="margin-top: 0.5rem;"><strong>Quest:</strong> "The Source: Rewire Your Brain for Success"</p>
+                </div>
+            </div>
+
+            <div class="outcome">
+                <div class="outcome-title">
+                    <span class="outcome-number">2</span>
+                    Manifesting Your Soulmate
+                    <span class="badge badge-confirmed">✅ CONFIRMED</span>
+                </div>
+                <div class="expert-card confirmed">
+                    <div class="expert-name">Katherine Woodward Thomas</div>
+                    <div class="expert-stats">
+                        <div class="stat">
+                            <span class="stat-label">Instagram:</span>
+                            <span class="stat-value">@katherinewoodwardthomas</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Program:</span>
+                            <span class="stat-value">Calling in The One</span>
+                        </div>
+                    </div>
+                    <div class="highlight success">
+                        <strong>✅ You already have her!</strong> "Calling in The One" program exists on Mindvalley. Just need to activate/expand partnership.
+                    </div>
+                </div>
+            </div>
+
+            <div class="outcome">
+                <div class="outcome-title">
+                    <span class="outcome-number">3</span>
+                    Visualization Mastery & Vision Boards
+                    <span class="badge badge-research">⚠️ TEAM TO RESEARCH</span>
+                </div>
+                <div class="expert-card research">
+                    <p><strong>Status:</strong> Need to find visualization expert with 500K+ following</p>
+                    <p><strong>Options tested:</strong> Marie Forleo (940K IG), Marie Diamond (156K) - both don't work</p>
+                    <p><strong>Action:</strong> Team to research alternative visualization experts</p>
+                </div>
+            </div>
+
+            <div class="outcome">
+                <div class="outcome-title">
+                    <span class="outcome-number">4</span>
+                    Energy Work for Synchronicities
+                    <span class="badge badge-confirmed">⭐ RECOMMENDED</span>
+                </div>
+                <div class="expert-card">
+                    <div class="expert-name">Dr. Joe Dispenza</div>
+                    <div class="expert-stats">
+                        <div class="stat">
+                            <span class="stat-label">Instagram:</span>
+                            <span class="stat-value">4M followers</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Handle:</span>
+                            <span class="stat-value">@drjoedispenza</span>
+                        </div>
+                    </div>
+                    <p style="margin-top: 0.5rem;"><strong>Teaching:</strong> "Synchronizing Your Energy to New Potentials"</p>
+                    <p><strong>Method:</strong> 5 meditations (abundance, health, love, mystical, new life)</p>
+                    <p><strong>Action:</strong> Check availability and MasterClass status</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- LONGEVITY PATHWAY -->
+        <div class="pathway">
+            <div class="pathway-header">
+                <h2>💪 LONGEVITY PATHWAY (4 Outcomes)</h2>
+            </div>
+
+            <div class="outcome">
+                <div class="outcome-title">
+                    <span class="outcome-number">1</span>
+                    Menopause & Hormone Mastery
+                    <span class="badge badge-confirmed">✅ CONFIRMED</span>
+                </div>
+                <div class="expert-card confirmed">
+                    <div class="expert-name">Dr. Mary Claire Haver</div>
+                    <div class="expert-stats">
+                        <div class="stat">
+                            <span class="stat-label">Instagram:</span>
+                            <span class="stat-value">3M followers (@drmaryclaire)</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Total Reach:</span>
+                            <span class="stat-value">7M+</span>
+                        </div>
+                    </div>
+                    <p style="margin-top: 0.5rem;"><strong>Credentials:</strong> Board-certified OB/GYN, Menopause Society Certified</p>
+                    <p><strong>Book:</strong> "The New Menopause" (#1 NYT Bestseller)</p>
+                    <p><strong>Quest:</strong> "Hormone Mastery: Thrive Through Your 40s, 50s, and Beyond"</p>
+                </div>
+            </div>
+
+            <div class="outcome">
+                <div class="outcome-title">
+                    <span class="outcome-number">2</span>
+                    Somatic Healing / Cortisol Weight Loss
+                    <span class="badge badge-confirmed">✅ CONFIRMED</span>
+                    <span class="badge badge-urgent">🔥 URGENT</span>
+                </div>
+                <div class="expert-card confirmed">
+                    <div class="expert-name">Liz Tenuto "The Workout Witch"</div>
+                    <div class="expert-stats">
+                        <div class="stat">
+                            <span class="stat-label">Instagram:</span>
+                            <span class="stat-value">2M (@theworkoutwitch_)</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">TikTok:</span>
+                            <span class="stat-value">2.2M</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Total:</span>
+                            <span class="stat-value">4M+</span>
+                        </div>
+                    </div>
+                    <p style="margin-top: 0.5rem;"><strong>Book:</strong> "Moving Through Trauma" (HarperCollins, Jan 20, 2026)</p>
+                    <p><strong>Age:</strong> 40 years old (demographic match!)</p>
+                    <p><strong>Solves:</strong> Cortisol belly, weight loss, stress, trauma, nervous system</p>
+                    <div class="highlight urgent" style="margin-top: 1rem;">
+                        <strong>🔥 URGENT:</strong> Book launched 4 days ago - strike while momentum is hot!
+                    </div>
+                </div>
+            </div>
+
+            <div class="outcome">
+                <div class="outcome-title">
+                    <span class="outcome-number">3</span>
+                    Metabolic Health & Glucose Optimization
+                    <span class="badge badge-confirmed">✅ CONFIRMED</span>
+                </div>
+                <div class="expert-card confirmed">
+                    <div class="expert-name">Jessie Inchauspé "Glucose Goddess"</div>
+                    <div class="expert-stats">
+                        <div class="stat">
+                            <span class="stat-label">Instagram:</span>
+                            <span class="stat-value">6M followers (@glucosegoddess)</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">YouTube:</span>
+                            <span class="stat-value">1.5M subscribers</span>
+                        </div>
+                    </div>
+                    <p style="margin-top: 0.5rem;"><strong>Book:</strong> "Glucose Revolution" (NYT Bestseller)</p>
+                    <p><strong>Focus:</strong> CGM, blood sugar hacks, metabolic health</p>
+                    <p><strong>Quest:</strong> "Glucose Revolution: Hack Your Blood Sugar for Energy & Weight Loss"</p>
+                </div>
+            </div>
+
+            <div class="outcome">
+                <div class="outcome-title">
+                    <span class="outcome-number">4</span>
+                    30-Day Anti-Inflammation Challenge
+                    <span class="badge badge-confirmed">⭐ RECOMMENDED</span>
+                </div>
+                <div class="expert-card">
+                    <div class="expert-name">Sophie Richards</div>
+                    <div class="expert-stats">
+                        <div class="stat">
+                            <span class="stat-label">Instagram:</span>
+                            <span class="stat-value">760K followers (@sophie.richards)</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Book:</span>
+                            <span class="stat-value">#1 Sunday Times Bestseller</span>
+                        </div>
+                    </div>
+                    <p style="margin-top: 0.5rem;"><strong>Book:</strong> "The Anti-Inflammatory 30-Day Reset"</p>
+                    <p><strong>Background:</strong> Women's health practitioner, healed endometriosis</p>
+                    <p><strong>Community:</strong> 700K+, "Found" women's health, podcast host</p>
+                    <div class="highlight success" style="margin-top: 1rem;">
+                        <strong>✅ PERFECT:</strong> Exactly 30-day format (Wildfit-style) - this is what you wanted!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPEAKING/INFLUENCE PATHWAY -->
+        <div class="pathway">
+            <div class="pathway-header">
+                <h2>🎤 SPEAKING/INFLUENCE PATHWAY (3 Outcomes)</h2>
+            </div>
+
+            <div class="outcome">
+                <div class="outcome-title">
+                    <span class="outcome-number">1</span>
+                    Vulnerability & Courageous Leadership
+                    <span class="badge badge-confirmed">✅ REACH OUT</span>
+                </div>
+                <div class="expert-card">
+                    <div class="expert-name">Brené Brown</div>
+                    <div class="expert-stats">
+                        <div class="stat">
+                            <span class="stat-label">Instagram:</span>
+                            <span class="stat-value">5M followers (@brenebrown)</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Total Reach:</span>
+                            <span class="stat-value">11M+</span>
+                        </div>
+                    </div>
+                    <p style="margin-top: 0.5rem;"><strong>Books:</strong> 6 #1 NYT Bestsellers - "Daring Greatly", "Dare to Lead", "Strong Ground" (2026)</p>
+                    <p><strong>Podcasts:</strong> "Unlocking Us", "Dare to Lead" (award-winning)</p>
+                    <p><strong>Teaching:</strong> Vulnerability, courage, shame, empathy, leadership (20+ years research)</p>
+                    <p><strong>Action:</strong> Reach out - check availability (very high-profile)</p>
+                </div>
+            </div>
+
+            <div class="outcome">
+                <div class="outcome-title">
+                    <span class="outcome-number">2</span>
+                    Articulation & Communication Mastery
+                    <span class="badge badge-confirmed">✅ CONFIRMED</span>
+                </div>
+                <div class="expert-card confirmed">
+                    <div class="expert-name">Vinh Giang</div>
+                    <div class="expert-stats">
+                        <div class="stat">
+                            <span class="stat-label">Instagram:</span>
+                            <span class="stat-value">6M followers (@askvinh)</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Total Reach:</span>
+                            <span class="stat-value">15M+</span>
+                        </div>
+                    </div>
+                    <p style="margin-top: 0.5rem;"><strong>Program:</strong> STAGE Academy (13+ hours, 120+ videos, 500K+ students)</p>
+                    <p><strong>Background:</strong> Award-winning keynote speaker, uses magician background</p>
+                    <p><strong>Quest:</strong> "STAGE Mastery: Articulate Your Ideas with Confidence"</p>
+                </div>
+            </div>
+
+            <div class="outcome">
+                <div class="outcome-title">
+                    <span class="outcome-number">3</span>
+                    LinkedIn Personal Branding
+                    <span class="badge badge-confirmed">✅ CONFIRMED</span>
+                </div>
+                <div class="expert-card confirmed">
+                    <div class="expert-name">Austin Belcak</div>
+                    <div class="expert-stats">
+                        <div class="stat">
+                            <span class="stat-label">LinkedIn:</span>
+                            <span class="stat-value">1.3M followers</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Company:</span>
+                            <span class="stat-value">Cultivated Culture</span>
+                        </div>
+                    </div>
+                    <p style="margin-top: 0.5rem;"><strong>Program:</strong> "LinkedIn Launch Formula"</p>
+                    <p><strong>Focus:</strong> Get hired without applying online, personal branding</p>
+                    <p><strong>Quest:</strong> "LinkedIn Mastery: Build Your Personal Brand"</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI/ENTREPRENEURSHIP PATHWAY -->
+        <div class="pathway">
+            <div class="pathway-header">
+                <h2>🤖 AI/ENTREPRENEURSHIP PATHWAY (3 Outcomes)</h2>
+            </div>
+
+            <div class="outcome">
+                <div class="outcome-title">
+                    <span class="outcome-number">1</span>
+                    The $10M Solopreneur (No Headcount)
+                    <span class="badge badge-confirmed">✅ CONFIRMED</span>
+                </div>
+                <div class="expert-card confirmed">
+                    <div class="expert-name">Justin Welsh</div>
+                    <div class="expert-stats">
+                        <div class="stat">
+                            <span class="stat-label">LinkedIn:</span>
+                            <span class="stat-value">650K+ followers</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Revenue:</span>
+                            <span class="stat-value">$7M+ solo business</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Achievement:</span>
+                            <span class="stat-value">#1 LinkedIn Thought Leader 5x</span>
+                        </div>
+                    </div>
+                    <p style="margin-top: 0.5rem;"><strong>Proof:</strong> $7M+ from content alone - NO employees, NO investors</p>
+                    <p><strong>Quest:</strong> "The $10M Solopreneur: Build Your One-Person Empire"</p>
+                </div>
+            </div>
+
+            <div class="outcome">
+                <div class="outcome-title">
+                    <span class="outcome-number">2</span>
+                    AI Content Factory
+                    <span class="badge badge-confirmed">✅ CONFIRMED</span>
+                </div>
+                <div class="expert-card confirmed">
+                    <div class="expert-name">Riley Brown</div>
+                    <div class="expert-stats">
+                        <div class="stat">
+                            <span class="stat-label">TikTok:</span>
+                            <span class="stat-value">627K (@rileybrown.ai)</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Instagram:</span>
+                            <span class="stat-value">248K (@realrileybrown)</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Total:</span>
+                            <span class="stat-value">875K+</span>
+                        </div>
+                    </div>
+                    <p style="margin-top: 0.5rem;"><strong>Title:</strong> "#1 AI Educator", "Senior Vibe Coder"</p>
+                    <p><strong>Teaches:</strong> HeyGen, Opus Clip, AI video tools for creators</p>
+                    <p><strong>Focus:</strong> Non-engineers building apps, AI content creation</p>
+                    <p><strong>Quest:</strong> "AI Content Factory: 10x Your Output with AI Tools"</p>
+                </div>
+            </div>
+
+            <div class="outcome">
+                <div class="outcome-title">
+                    <span class="outcome-number">3</span>
+                    Building a Million Dollar Business
+                    <span class="badge badge-confirmed">✅ CONFIRMED</span>
+                    <span class="badge badge-urgent">🔥 BOOK APRIL 2026</span>
+                </div>
+                <div class="expert-card confirmed">
+                    <div class="expert-name">Emma Grede</div>
+                    <div class="expert-stats">
+                        <div class="stat">
+                            <span class="stat-label">Instagram:</span>
+                            <span class="stat-value">1M followers (@emmagrede)</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Net Worth:</span>
+                            <span class="stat-value">$320-390M</span>
+                        </div>
+                    </div>
+                    <p style="margin-top: 0.5rem;"><strong>Book:</strong> "START WITH YOURSELF" (Launching April 2026)</p>
+                    <p><strong>Companies:</strong> Good American co-founder ($200M sales, $1M first day), SKIMS founding partner</p>
+                    <p><strong>Media:</strong> Shark Tank investor (first mixed race woman), "Aspire" podcast</p>
+                    <p><strong>Quest:</strong> "Build Your Million Dollar Business"</p>
+                    <div class="highlight urgent" style="margin-top: 1rem;">
+                        <strong>🔥 PERFECT TIMING:</strong> Book launches April 2026 - coordinate quest launch with book!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- LAUNCH TIMELINE -->
+        <div class="summary-section">
+            <h2 style="color: #667eea; margin-bottom: 1.5rem;">📅 Recommended Launch Timeline</h2>
+
+            <div style="background: #d4edda; padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem;">
+                <h3 style="color: #28a745; margin: 0 0 1rem;">Q2 2026 (Launch Now)</h3>
+                <ul style="margin: 0; padding-left: 1.5rem;">
+                    <li><strong>Tara Swart</strong> (Manifesting) - Trending NOW</li>
+                    <li><strong>Liz Tenuto</strong> (Longevity) - Book launched Jan 20 🔥</li>
+                    <li><strong>Jessie Inchauspé</strong> (Longevity) - 6M followers</li>
+                    <li><strong>Sophie Richards</strong> (Longevity) - 30-day format</li>
+                </ul>
+            </div>
+
+            <div style="background: #fff3cd; padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem;">
+                <h3 style="color: #856404; margin: 0 0 1rem;">Q3 2026</h3>
+                <ul style="margin: 0; padding-left: 1.5rem;">
+                    <li><strong>Justin Welsh</strong> (AI/Entrepreneurship) - $10M Solopreneur</li>
+                    <li><strong>Emma Grede</strong> (AI/Entrepreneurship) - Book launches April! 🔥</li>
+                    <li><strong>Riley Brown</strong> (AI/Entrepreneurship) - AI Content Factory</li>
+                    <li><strong>Dr. Joe Dispenza</strong> (Manifesting) - Energy/Synchronicities</li>
+                </ul>
+            </div>
+
+            <div style="background: #f0f4ff; padding: 1.5rem; border-radius: 8px;">
+                <h3 style="color: #667eea; margin: 0 0 1rem;">Q4 2026</h3>
+                <ul style="margin: 0; padding-left: 1.5rem;">
+                    <li><strong>Dr. Mary Claire Haver</strong> (Longevity) - Menopause</li>
+                    <li><strong>Brené Brown</strong> (Speaking/Influence) - If available</li>
+                    <li><strong>Vinh Giang</strong> (Speaking/Influence) - Articulation</li>
+                    <li><strong>Austin Belcak</strong> (Speaking/Influence) - LinkedIn</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- IMMEDIATE ACTIONS -->
+        <div class="summary-section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+            <h2 style="margin-bottom: 1.5rem; color: white;">🚀 Immediate Actions (This Week)</h2>
+
+            <h3 style="color: white; margin: 1.5rem 0 1rem;">URGENT Outreach:</h3>
+            <ol style="font-size: 1.1rem; padding-left: 1.5rem;">
+                <li style="margin: 0.75rem 0;"><strong>Liz Tenuto</strong> - Book launched 4 days ago (Jan 20, 2026)</li>
+                <li style="margin: 0.75rem 0;"><strong>Emma Grede</strong> - Book launching April 2026 (reach out before launch!)</li>
+            </ol>
+
+            <h3 style="color: white; margin: 1.5rem 0 1rem;">High Priority Outreach:</h3>
+            <ol start="3" style="font-size: 1.1rem; padding-left: 1.5rem;">
+                <li style="margin: 0.75rem 0;">Tara Swart (already confirmed)</li>
+                <li style="margin: 0.75rem 0;">Brené Brown (check availability)</li>
+                <li style="margin: 0.75rem 0;">Riley Brown (AI Content)</li>
+                <li style="margin: 0.75rem 0;">Sophie Richards (Anti-Inflammation)</li>
+                <li style="margin: 0.75rem 0;">Dr. Joe Dispenza (Energy/Synchronicities)</li>
+                <li style="margin: 0.75rem 0;">Dr. Mary Claire Haver (Menopause)</li>
+            </ol>
+
+            <h3 style="color: white; margin: 1.5rem 0 1rem;">Research Task:</h3>
+            <ul style="font-size: 1.1rem; padding-left: 1.5rem;">
+                <li style="margin: 0.75rem 0;"><strong>Visualization expert</strong> - Team to find (500K+ following needed)</li>
+            </ul>
+        </div>
+
+        <!-- EXPERT SUMMARY TABLE -->
+        <div class="summary-section">
+            <h2 style="color: #667eea; margin-bottom: 1.5rem;">📊 All 12 Outcomes at a Glance</h2>
+
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                    <tr>
+                        <th style="padding: 1rem; text-align: left;">Pathway</th>
+                        <th style="padding: 1rem; text-align: left;">Outcome</th>
+                        <th style="padding: 1rem; text-align: left;">Expert</th>
+                        <th style="padding: 1rem; text-align: left;">Reach</th>
+                        <th style="padding: 1rem; text-align: left;">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid #e1e8ed;">
+                        <td style="padding: 1rem; font-weight: 600;">Manifesting</td>
+                        <td style="padding: 1rem;">Neuroscience Manifestation</td>
+                        <td style="padding: 1rem;">Tara Swart</td>
+                        <td style="padding: 1rem;">MIT</td>
+                        <td style="padding: 1rem;"><span style="background: #28a745; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.85rem;">✅ Confirmed</span></td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #e1e8ed; background: #f8f9fa;">
+                        <td style="padding: 1rem; font-weight: 600;">Manifesting</td>
+                        <td style="padding: 1rem;">Manifesting Soulmate</td>
+                        <td style="padding: 1rem;">Katherine W. Thomas</td>
+                        <td style="padding: 1rem;">Already have</td>
+                        <td style="padding: 1rem;"><span style="background: #28a745; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.85rem;">✅ Confirmed</span></td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #e1e8ed;">
+                        <td style="padding: 1rem; font-weight: 600;">Manifesting</td>
+                        <td style="padding: 1rem;">Visualization Mastery</td>
+                        <td style="padding: 1rem;">TBD</td>
+                        <td style="padding: 1rem;">—</td>
+                        <td style="padding: 1rem;"><span style="background: #ffc107; color: #000; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.85rem;">⚠️ Research</span></td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #e1e8ed; background: #f8f9fa;">
+                        <td style="padding: 1rem; font-weight: 600;">Manifesting</td>
+                        <td style="padding: 1rem;">Energy Work / Synchronicities</td>
+                        <td style="padding: 1rem;">Dr. Joe Dispenza</td>
+                        <td style="padding: 1rem;">4M IG</td>
+                        <td style="padding: 1rem;"><span style="background: #17a2b8; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.85rem;">⭐ Recommended</span></td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #e1e8ed;">
+                        <td style="padding: 1rem; font-weight: 600;">Longevity</td>
+                        <td style="padding: 1rem;">Menopause & Hormones</td>
+                        <td style="padding: 1rem;">Dr. Mary Claire Haver</td>
+                        <td style="padding: 1rem;">3M IG</td>
+                        <td style="padding: 1rem;"><span style="background: #28a745; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.85rem;">✅ Confirmed</span></td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #e1e8ed; background: #f8f9fa;">
+                        <td style="padding: 1rem; font-weight: 600;">Longevity</td>
+                        <td style="padding: 1rem;">Somatic / Cortisol Weight</td>
+                        <td style="padding: 1rem;">Liz Tenuto</td>
+                        <td style="padding: 1rem;">4M+ total</td>
+                        <td style="padding: 1rem;"><span style="background: #dc3545; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.85rem;">🔥 URGENT</span></td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #e1e8ed;">
+                        <td style="padding: 1rem; font-weight: 600;">Longevity</td>
+                        <td style="padding: 1rem;">Metabolic Health / Glucose</td>
+                        <td style="padding: 1rem;">Jessie Inchauspé</td>
+                        <td style="padding: 1rem;">6M IG</td>
+                        <td style="padding: 1rem;"><span style="background: #28a745; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.85rem;">✅ Confirmed</span></td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #e1e8ed; background: #f8f9fa;">
+                        <td style="padding: 1rem; font-weight: 600;">Longevity</td>
+                        <td style="padding: 1rem;">30-Day Anti-Inflammation</td>
+                        <td style="padding: 1rem;">Sophie Richards</td>
+                        <td style="padding: 1rem;">760K IG</td>
+                        <td style="padding: 1rem;"><span style="background: #17a2b8; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.85rem;">⭐ Recommended</span></td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #e1e8ed;">
+                        <td style="padding: 1rem; font-weight: 600;">Speaking/Influence</td>
+                        <td style="padding: 1rem;">Vulnerability & Leadership</td>
+                        <td style="padding: 1rem;">Brené Brown</td>
+                        <td style="padding: 1rem;">5M IG, 11M+ total</td>
+                        <td style="padding: 1rem;"><span style="background: #17a2b8; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.85rem;">⭐ Reach Out</span></td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #e1e8ed; background: #f8f9fa;">
+                        <td style="padding: 1rem; font-weight: 600;">Speaking/Influence</td>
+                        <td style="padding: 1rem;">Articulation & Communication</td>
+                        <td style="padding: 1rem;">Vinh Giang</td>
+                        <td style="padding: 1rem;">6M IG, 15M+ total</td>
+                        <td style="padding: 1rem;"><span style="background: #28a745; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.85rem;">✅ Confirmed</span></td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #e1e8ed;">
+                        <td style="padding: 1rem; font-weight: 600;">Speaking/Influence</td>
+                        <td style="padding: 1rem;">LinkedIn Personal Branding</td>
+                        <td style="padding: 1rem;">Austin Belcak</td>
+                        <td style="padding: 1rem;">1.3M LinkedIn</td>
+                        <td style="padding: 1rem;"><span style="background: #28a745; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.85rem;">✅ Confirmed</span></td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #e1e8ed; background: #f8f9fa;">
+                        <td style="padding: 1rem; font-weight: 600;">AI/Entrepreneurship</td>
+                        <td style="padding: 1rem;">$10M Solopreneur</td>
+                        <td style="padding: 1rem;">Justin Welsh</td>
+                        <td style="padding: 1rem;">650K LinkedIn</td>
+                        <td style="padding: 1rem;"><span style="background: #28a745; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.85rem;">✅ Confirmed</span></td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #e1e8ed;">
+                        <td style="padding: 1rem; font-weight: 600;">AI/Entrepreneurship</td>
+                        <td style="padding: 1rem;">AI Content Factory</td>
+                        <td style="padding: 1rem;">Riley Brown</td>
+                        <td style="padding: 1rem;">875K+ total</td>
+                        <td style="padding: 1rem;"><span style="background: #28a745; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.85rem;">✅ Confirmed</span></td>
+                    </tr>
+                    <tr style="background: #f8f9fa;">
+                        <td style="padding: 1rem; font-weight: 600;">AI/Entrepreneurship</td>
+                        <td style="padding: 1rem;">Build $1M Business</td>
+                        <td style="padding: 1rem;">Emma Grede</td>
+                        <td style="padding: 1rem;">1M IG</td>
+                        <td style="padding: 1rem;"><span style="background: #dc3545; color: white; padding: 0.25rem 0.75rem; border-radius: 12px; font-size: 0.85rem;">🔥 Book Apr 2026</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="highlight urgent" style="margin-top: 2rem;">
+                <strong>⚠️ Missing 1 Outcome:</strong> Visualization expert for Manifesting pathway (Team to research)
+            </div>
+        </div>
+
+        <!-- CONTACT INFO -->
+        <div class="summary-section">
+            <h2 style="color: #667eea; margin-bottom: 1.5rem;">📞 Contact Information</h2>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+                <div>
+                    <h4 style="color: #495057; margin-bottom: 0.75rem;">Manifesting:</h4>
+                    <p><strong>Tara Swart:</strong> taraswart.com</p>
+                    <p><strong>Katherine W. Thomas:</strong> Already on Mindvalley</p>
+                    <p><strong>Dr. Joe Dispenza:</strong> drjoedispenza.com, @drjoedispenza</p>
+                </div>
+
+                <div>
+                    <h4 style="color: #495057; margin-bottom: 0.75rem;">Longevity:</h4>
+                    <p><strong>Liz Tenuto:</strong> theworkoutwitch.com, @theworkoutwitch_</p>
+                    <p><strong>Jessie Inchauspé:</strong> glucosegoddess.com, @glucosegoddess</p>
+                    <p><strong>Sophie Richards:</strong> @sophie.richards</p>
+                    <p><strong>Dr. M.C. Haver:</strong> thepauselife.com, @drmaryclaire</p>
+                </div>
+
+                <div>
+                    <h4 style="color: #495057; margin-bottom: 0.75rem;">Speaking/Influence:</h4>
+                    <p><strong>Brené Brown:</strong> brenebrown.com, @brenebrown</p>
+                    <p><strong>Vinh Giang:</strong> vinhgiang.com, @askvinh</p>
+                    <p><strong>Austin Belcak:</strong> cultivatedculture.com</p>
+                </div>
+
+                <div>
+                    <h4 style="color: #495057; margin-bottom: 0.75rem;">AI/Entrepreneurship:</h4>
+                    <p><strong>Justin Welsh:</strong> justinwelsh.me</p>
+                    <p><strong>Riley Brown:</strong> @rileybrown.ai (TikTok), @realrileybrown (IG)</p>
+                    <p><strong>Emma Grede:</strong> @emmagrede, emmagrede.com</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
