@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Art of Manifesting - Creative Strategy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: #f5f5f7;
+            color: #1d1d1f;
+            line-height: 1.6;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .tabs-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 15px 30px;
+            border: none;
+            background: white;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: 0 5px 30px rgba(0,0,0,0.1);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: #1d1d1f;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        h3 {
+            font-size: 1.3rem;
+            color: #667eea;
+            margin: 30px 0 15px 0;
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            color: #1d1d1f;
+            margin: 20px 0 10px 0;
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: #424245;
+        }
+
+        ul, ol {
+            margin: 15px 0 15px 25px;
+            color: #424245;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8ec 100%);
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-card .number {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .stat-card .label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background: #f5f5f7;
+            font-weight: 600;
+            color: #1d1d1f;
+        }
+
+        tr:hover {
+            background: #f9f9f9;
+        }
+
+        .pillar-card {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        .pillar-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.15);
+        }
+
+        .pillar-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .pillar-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 5px 12px;
+            background: #e8eaff;
+            color: #667eea;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin: 3px;
+        }
+
+        .tag.pain {
+            background: #ffe8e8;
+            color: #d63031;
+        }
+
+        .tag.outcome {
+            background: #e8ffe8;
+            color: #00b894;
+        }
+
+        .creative-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+        }
+
+        .creative-card h4 {
+            color: #667eea;
+            margin-top: 0;
+        }
+
+        .script-block {
+            background: #1d1d1f;
+            color: #f5f5f7;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-family: 'Monaco', 'Menlo', monospace;
+            font-size: 0.9rem;
+            white-space: pre-wrap;
+        }
+
+        .rationale {
+            background: #fff8e6;
+            border-left: 4px solid #f1c40f;
+            padding: 15px 20px;
+            margin: 15px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .rationale-title {
+            font-weight: 700;
+            color: #d4a000;
+            margin-bottom: 5px;
+        }
+
+        .quote {
+            font-style: italic;
+            color: #666;
+            border-left: 3px solid #667eea;
+            padding-left: 15px;
+            margin: 15px 0;
+        }
+
+        .matrix-table {
+            overflow-x: auto;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .tab-btn {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+
+            .tab-content {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>The Art of Manifesting</h1>
+        <p>Creative Strategy Document | February 2025</p>
+    </div>
+
+    <div class="tabs-container">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="openTab(event, 'audience')">Audience</button>
+            <button class="tab-btn" onclick="openTab(event, 'strategy')">Creative Strategy</button>
+            <button class="tab-btn" onclick="openTab(event, 'creatives')">Creative Recommendations</button>
+        </div>
+
+        <!-- TAB 1: AUDIENCE DNA -->
+        <div id="audience" class="tab-content active">
+            <h2>Audience</h2>
+            <p>Based on analysis of 104 testimonials from Art of Manifesting students.</p>
+
+            <div class="stat-grid">
+                <div class="stat-card">
+                    <div class="number">60%</div>
+                    <div class="label">Women</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">35-55</div>
+                    <div class="label">Age Range</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">45%</div>
+                    <div class="label">United States</div>
+                </div>
+                <div class="stat-card">
+                    <div class="number">#1</div>
+                    <div class="label">Profession: Coach</div>
+                </div>
+            </div>
+
+            <h3>Demographics</h3>
+            <table>
+                <tr>
+                    <th>Attribute</th>
+                    <th>Data</th>
+                </tr>
+                <tr>
+                    <td>Gender</td>
+                    <td>60% Women, 40% Men</td>
+                </tr>
+                <tr>
+                    <td>Age</td>
+                    <td>35-55 years old (59.5%)</td>
+                </tr>
+                <tr>
+                    <td>Location</td>
+                    <td>US (45%), Canada (12%), UK (6%), Australia, Singapore, Dubai</td>
+                </tr>
+                <tr>
+                    <td>Device</td>
+                    <td>iOS (40%), Windows/Mac (60%)</td>
+                </tr>
+                <tr>
+                    <td>Top Industry</td>
+                    <td>Coaching & Personal Training</td>
+                </tr>
+            </table>
+
+            <h3>Top Professions in Testimonials</h3>
+            <div style="margin: 15px 0;">
+                <span class="tag">Life Coach (10)</span>
+                <span class="tag">Transformation Coach (4)</span>
+                <span class="tag">Nurse (4)</span>
+                <span class="tag">Entrepreneur (4)</span>
+                <span class="tag">Leadership Coach (3)</span>
+                <span class="tag">Business Owner (3)</span>
+                <span class="tag">Teacher (2)</span>
+                <span class="tag">Author (2)</span>
+                <span class="tag">Therapist (2)</span>
+                <span class="tag">Doctor (1)</span>
+            </div>
+
+            <h3>Psychographic Profile</h3>
+
+            <div class="highlight-box">
+                <h4>Who They Are</h4>
+                <ul>
+                    <li><strong>Seekers, not beginners</strong> - They've already tried The Secret, Law of Attraction books, vision boards, affirmations</li>
+                    <li><strong>Helpers by profession</strong> - Coaches, therapists, nurses, teachers - service-oriented careers</li>
+                    <li><strong>Successful but unfulfilled</strong> - Corporate achievers who've "made it" but feel something's missing</li>
+                    <li><strong>Emerging entrepreneurs</strong> - Building or scaling their own businesses</li>
+                    <li><strong>Spiritually curious</strong> - Open to energy work, meditation, personal development</li>
+                </ul>
+            </div>
+
+            <h3>Pain Points (Before State)</h3>
+            <p>What they're experiencing before finding the program:</p>
+
+            <table>
+                <tr>
+                    <th>Pain Point</th>
+                    <th>Frequency</th>
+                    <th>Exact Language Used</th>
+                </tr>
+                <tr>
+                    <td>Limiting Beliefs</td>
+                    <td>14 mentions</td>
+                    <td>"limiting beliefs I wasn't aware of," "beliefs blocking my progress"</td>
+                </tr>
+                <tr>
+                    <td>Feeling Blocked</td>
+                    <td>12 mentions</td>
+                    <td>"blockages," "something blocking me," "energetic blocks"</td>
+                </tr>
+                <tr>
+                    <td>Feeling Stuck</td>
+                    <td>11 mentions</td>
+                    <td>"stuck in my career," "stuck in financial limiting beliefs," "felt stuck"</td>
+                </tr>
+                <tr>
+                    <td>Fear</td>
+                    <td>10 mentions</td>
+                    <td>"fears holding me back," "fear of failure," "scared to dream big"</td>
+                </tr>
+                <tr>
+                    <td>Feeling Lost</td>
+                    <td>9 mentions</td>
+                    <td>"lost," "clueless about my purpose," "didn't know where to start"</td>
+                </tr>
+                <tr>
+                    <td>Hustling Without Results</td>
+                    <td>6 mentions</td>
+                    <td>"hustling and bustling," "working so hard," "exhausted but not seeing results"</td>
+                </tr>
+            </table>
+
+            <div style="margin: 20px 0;">
+                <p><strong>Pain Point Tags:</strong></p>
+                <span class="tag pain">Stuck</span>
+                <span class="tag pain">Blocked</span>
+                <span class="tag pain">Limiting beliefs</span>
+                <span class="tag pain">Lost</span>
+                <span class="tag pain">Hustling</span>
+                <span class="tag pain">Frustrated</span>
+                <span class="tag pain">Overwhelmed</span>
+                <span class="tag pain">Doubtful</span>
+                <span class="tag pain">Anxious</span>
+                <span class="tag pain">Hopeless</span>
+            </div>
+
+            <h3>Desired Outcomes (After State)</h3>
+            <p>What they achieve and experience after the program:</p>
+
+            <h4>Tangible Results</h4>
+            <ul>
+                <li><strong>Income:</strong> "3x monthly income," "6-figure to 7-figure," "$165K contract in 3 weeks"</li>
+                <li><strong>Business:</strong> "Enrolled 15 clients," "Started 5 businesses," "Launched coaching business"</li>
+                <li><strong>Property:</strong> "Bought 30 acres," "Moved into $1.5M home"</li>
+                <li><strong>Relationships:</strong> "Manifested soulmate," "Healthier marriage," "Better relationship with kids"</li>
+                <li><strong>Health:</strong> "Started to heal," "MS diagnosis not added," "Overcame eating disorder"</li>
+                <li><strong>Career:</strong> "Spoke at UNESCO," "Published 3 books," "Featured in Forbes"</li>
+            </ul>
+
+            <h4>Emotional Transformation</h4>
+            <table>
+                <tr>
+                    <th>Emotion</th>
+                    <th>Frequency</th>
+                </tr>
+                <tr>
+                    <td>Grateful / Gratitude</td>
+                    <td>35 mentions</td>
+                </tr>
+                <tr>
+                    <td>Shift / Shifted</td>
+                    <td>30 mentions</td>
+                </tr>
+                <tr>
+                    <td>Joy / Joyful</td>
+                    <td>22 mentions</td>
+                </tr>
+                <tr>
+                    <td>Ease / Easy</td>
+                    <td>15 mentions</td>
+                </tr>
+                <tr>
+                    <td>Light / Lighter</td>
+                    <td>13 mentions</td>
+                </tr>
+                <tr>
+                    <td>Trust</td>
+                    <td>12 mentions</td>
+                </tr>
+                <tr>
+                    <td>Clarity</td>
+                    <td>12 mentions</td>
+                </tr>
+                <tr>
+                    <td>Flow</td>
+                    <td>9 mentions</td>
+                </tr>
+                <tr>
+                    <td>Aligned</td>
+                    <td>9 mentions</td>
+                </tr>
+            </table>
+
+            <div style="margin: 20px 0;">
+                <p><strong>Outcome Tags:</strong></p>
+                <span class="tag outcome">Grateful</span>
+                <span class="tag outcome">Shifted</span>
+                <span class="tag outcome">Joy</span>
+                <span class="tag outcome">Ease</span>
+                <span class="tag outcome">Light</span>
+                <span class="tag outcome">Trust</span>
+                <span class="tag outcome">Clarity</span>
+                <span class="tag outcome">Flow</span>
+                <span class="tag outcome">Aligned</span>
+                <span class="tag outcome">Confident</span>
+            </div>
+
+            <h3>Their Language (Exact Phrases)</h3>
+
+            <div class="highlight-box">
+                <h4>How They Describe Their Pain:</h4>
+                <ul>
+                    <li>"I felt stuck in my career and in my financial limiting beliefs"</li>
+                    <li>"I was in a state of disarray, unsure of how to channel my efforts"</li>
+                    <li>"Spiraling downwards fast, feeling hopeless and discouraged"</li>
+                    <li>"Hustling and bustling... little to no satisfaction"</li>
+                    <li>"I had blockages I wasn't aware of"</li>
+                    <li>"Working so hard but nothing was moving"</li>
+                    <li>"I knew something was missing"</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box">
+                <h4>How They Describe Their Transformation:</h4>
+                <ul>
+                    <li>"I feel light, I feel confident, very energetic"</li>
+                    <li>"Opportunities are constantly showing up"</li>
+                    <li>"Money coming from sources I didn't expect"</li>
+                    <li>"I am no longer a victim of fate but an architect of my destiny"</li>
+                    <li>"Deep shifts in my consciousness"</li>
+                    <li>"I finally have the tools"</li>
+                    <li>"It finally makes sense"</li>
+                    <li>"Life-changing"</li>
+                </ul>
+            </div>
+
+            <h3>Key Insight: The "Tried Everything" Crowd</h3>
+            <div class="highlight-box">
+                <p>This audience is NOT new to manifesting. They've tried:</p>
+                <ul>
+                    <li>The Secret (mentioned 4x)</li>
+                    <li>Law of Attraction books</li>
+                    <li>Vision boards</li>
+                    <li>Affirmations</li>
+                    <li>Meditation</li>
+                </ul>
+                <p><strong>They're looking for what's DIFFERENT and what actually WORKS.</strong></p>
+                <p>This is why "technique" and "method" messaging performs - they want the missing piece.</p>
+            </div>
+        </div>
+
+        <!-- TAB 2: CREATIVE STRATEGY -->
+        <div id="strategy" class="tab-content">
+            <h2>Creative Strategy</h2>
+            <p>How to create high-converting ads based on audience DNA and winning script patterns.</p>
+
+            <h3>The 5 Creative Pillars</h3>
+            <p>All ads should fall into one of these proven pillars:</p>
+
+            <div class="pillar-card">
+                <div class="pillar-header">
+                    <div class="pillar-number">1</div>
+                    <h4>Results in Advance</h4>
+                </div>
+                <p><strong>What it is:</strong> Lead with specific, tangible outcomes from real students.</p>
+                <p><strong>Why it works:</strong> Audience has tried other methods that didn't work. They need PROOF this is different. Specific numbers create credibility.</p>
+                <p><strong>Hook examples:</strong></p>
+                <ul>
+                    <li>"She signed a $165,000 contract in three weeks"</li>
+                    <li>"I manifested 3X my monthly income in 30 days"</li>
+                    <li>"I manifested my goal on Day 7. Not Day 27. Day 7."</li>
+                </ul>
+                <p><strong>Best for:</strong> Warm audiences, retargeting, people who know about manifesting</p>
+            </div>
+
+            <div class="pillar-card">
+                <div class="pillar-header">
+                    <div class="pillar-number">2</div>
+                    <h4>Main Trailer</h4>
+                </div>
+                <p><strong>What it is:</strong> Program overview establishing Mindvalley + Regan's authority.</p>
+                <p><strong>Why it works:</strong> Colder audiences need context. Combines credibility (Harper's Bazaar, $1M clients) with the core promise.</p>
+                <p><strong>Hook examples:</strong></p>
+                <ul>
+                    <li>"There's a manifesting program that became #1 on Mindvalley out of 100+ programs"</li>
+                    <li>"CEOs pay this woman $1 million a year for one thing"</li>
+                    <li>"Forget everything you think you know about manifesting"</li>
+                </ul>
+                <p><strong>Best for:</strong> Cold audiences, broad targeting, awareness campaigns</p>
+            </div>
+
+            <div class="pillar-card">
+                <div class="pillar-header">
+                    <div class="pillar-number">3</div>
+                    <h4>Author Story</h4>
+                </div>
+                <p><strong>What it is:</strong> Regan's personal transformation journey ($8 → empire).</p>
+                <p><strong>Why it works:</strong> Story creates emotional connection. "If she can do it from rock bottom, so can I." The contrast is powerful.</p>
+                <p><strong>Hook examples:</strong></p>
+                <ul>
+                    <li>"I had 48 hours to get out. And $8.70 in my bank account."</li>
+                    <li>"She had $8 in her bank account. Now she has 600 acres in Costa Rica."</li>
+                    <li>"Everyone laughed at me for going deep into manifestation. Then I made my first million at 22."</li>
+                </ul>
+                <p><strong>Best for:</strong> Storytelling formats, longer videos, emotional engagement</p>
+            </div>
+
+            <div class="pillar-card">
+                <div class="pillar-header">
+                    <div class="pillar-number">4</div>
+                    <h4>Video Testimonials</h4>
+                </div>
+                <p><strong>What it is:</strong> Real student stories showing diverse outcomes.</p>
+                <p><strong>Why it works:</strong> 60% women 35-55 trust peer stories. Different stories address different manifestation goals (money, health, love, purpose).</p>
+                <p><strong>Hook examples:</strong></p>
+                <ul>
+                    <li>"I'm a doctor. And I was completely lost."</li>
+                    <li>"I'm 78 years old. Everyone told me to retire."</li>
+                    <li>"My relationship with my husband and kids was falling apart."</li>
+                </ul>
+                <p><strong>Best for:</strong> UGC-style content, diverse targeting, addressing objections</p>
+            </div>
+
+            <div class="pillar-card">
+                <div class="pillar-header">
+                    <div class="pillar-number">5</div>
+                    <h4>Technique</h4>
+                </div>
+                <p><strong>What it is:</strong> Educational content explaining WHY this method is different.</p>
+                <p><strong>Why it works:</strong> Audience tried basic LOA and it didn't work. They want to understand the METHOD. Positions program as the "missing piece."</p>
+                <p><strong>Hook examples:</strong></p>
+                <ul>
+                    <li>"Here's why your manifestations aren't working"</li>
+                    <li>"Manifesting is 80% internal. 20% action."</li>
+                    <li>"You don't get in life what you DO. You get who you choose to BE."</li>
+                    <li>"Affirmations don't work. Here's why."</li>
+                </ul>
+                <p><strong>Best for:</strong> Skeptics, educated audiences, people who've tried other methods</p>
+            </div>
+
+            <h3>Winning Script Formula</h3>
+            <p>Based on analysis of 6 top-performing scripts:</p>
+
+            <div class="highlight-box">
+                <h4>The 4-Part Structure</h4>
+                <ol>
+                    <li><strong>HOOK (0-5s):</strong> Pattern interrupt with specific claim, question, or story opening</li>
+                    <li><strong>PROBLEM/STORY (5-20s):</strong> Establish pain point or before state using audience language</li>
+                    <li><strong>SHIFT/SOLUTION (20-40s):</strong> Introduce the insight, method, or transformation</li>
+                    <li><strong>CTA (final 5-10s):</strong> Clear call to action - free masterclass/quiz</li>
+                </ol>
+            </div>
+
+            <h4>Tone Guidelines</h4>
+            <table>
+                <tr>
+                    <th>Do</th>
+                    <th>Don't</th>
+                </tr>
+                <tr>
+                    <td>Conversational, direct</td>
+                    <td>Formal, corporate</td>
+                </tr>
+                <tr>
+                    <td>Slightly provocative ("Forget what you know")</td>
+                    <td>Aggressive or negative</td>
+                </tr>
+                <tr>
+                    <td>Story-driven with specifics</td>
+                    <td>Vague claims ("change your life")</td>
+                </tr>
+                <tr>
+                    <td>Use audience's exact language</td>
+                    <td>Jargon they don't use</td>
+                </tr>
+                <tr>
+                    <td>Aspirational but believable</td>
+                    <td>Unrealistic promises</td>
+                </tr>
+            </table>
+
+            <h4>Key Phrases That Convert</h4>
+            <p>Use these concepts and phrases from winning scripts:</p>
+            <ul>
+                <li><strong>"80% mind, 20% action"</strong> - The core differentiator</li>
+                <li><strong>"Frequency mismatch"</strong> - Why it's not working</li>
+                <li><strong>"Energetic match"</strong> - The solution</li>
+                <li><strong>"Collapse time"</strong> - Speed benefit</li>
+                <li><strong>"Import information from your future"</strong> - Unique mechanism</li>
+                <li><strong>"We don't get what we do, we get who we choose to BE"</strong> - Identity shift</li>
+                <li><strong>"Broken Radio Syndrome"</strong> - Memorable framework</li>
+                <li><strong>"The missing piece"</strong> - For tried-everything crowd</li>
+            </ul>
+
+            <h3>Creative Matrix</h3>
+            <p>Match pillars to audience temperature and goals:</p>
+
+            <div class="matrix-table">
+                <table>
+                    <tr>
+                        <th>Pillar</th>
+                        <th>Audience Temp</th>
+                        <th>Best Format</th>
+                        <th>Target Emotion</th>
+                        <th>Primary Outcome</th>
+                    </tr>
+                    <tr>
+                        <td>Results in Advance</td>
+                        <td>Warm</td>
+                        <td>Short video (30-45s), Banners</td>
+                        <td>"If they can, I can"</td>
+                        <td>Credibility + Urgency</td>
+                    </tr>
+                    <tr>
+                        <td>Main Trailer</td>
+                        <td>Cold</td>
+                        <td>Long video (60s+)</td>
+                        <td>Curiosity, Aspiration</td>
+                        <td>Awareness + Authority</td>
+                    </tr>
+                    <tr>
+                        <td>Author Story</td>
+                        <td>Cold-Warm</td>
+                        <td>Video (45-90s)</td>
+                        <td>Empathy, Hope</td>
+                        <td>Connection + Trust</td>
+                    </tr>
+                    <tr>
+                        <td>Testimonials</td>
+                        <td>Warm</td>
+                        <td>UGC video, Banners</td>
+                        <td>Relatability, Trust</td>
+                        <td>Social Proof</td>
+                    </tr>
+                    <tr>
+                        <td>Technique</td>
+                        <td>Warm-Hot</td>
+                        <td>Short video (30-45s), Banners</td>
+                        <td>"This is different"</td>
+                        <td>Differentiation + Education</td>
+                    </tr>
+                </table>
+            </div>
+
+            <h3>Hook Types That Work</h3>
+
+            <div class="highlight-box">
+                <h4>1. Specific Number Hook</h4>
+                <p>"She signed a $165,000 contract in three weeks."</p>
+                <p><em>Why it works: Specificity = credibility. Numbers stop the scroll.</em></p>
+            </div>
+
+            <div class="highlight-box">
+                <h4>2. Contrast Hook</h4>
+                <p>"$8 in her bank account → 600 acres in Costa Rica"</p>
+                <p><em>Why it works: Dramatic before/after creates curiosity.</em></p>
+            </div>
+
+            <div class="highlight-box">
+                <h4>3. Provocative Statement Hook</h4>
+                <p>"Affirmations don't work. Here's why."</p>
+                <p><em>Why it works: Challenges existing belief, creates tension.</em></p>
+            </div>
+
+            <div class="highlight-box">
+                <h4>4. Question Hook</h4>
+                <p>"What if your 5-year goal could happen in 6 months?"</p>
+                <p><em>Why it works: Engages viewer's imagination, promises benefit.</em></p>
+            </div>
+
+            <div class="highlight-box">
+                <h4>5. Story Opening Hook</h4>
+                <p>"I had 48 hours to get out. And $8.70 in my bank account."</p>
+                <p><em>Why it works: Drops into drama, creates need to know what happened.</em></p>
+            </div>
+
+            <div class="highlight-box">
+                <h4>6. Identity Hook</h4>
+                <p>"I'm a doctor. And I was completely lost."</p>
+                <p><em>Why it works: Relatable identity + surprising vulnerability.</em></p>
+            </div>
+
+            <h3>Testing Framework</h3>
+
+            <h4>Phase 1: Test Pillars</h4>
+            <p>Run one ad from each pillar to find winning angle:</p>
+            <ul>
+                <li>Results: "$165K Story" (AD 1.1)</li>
+                <li>Technique: "80/20 Manifesting" (AD 5.3)</li>
+                <li>Author: "Eviction Letter" (AD 3.1)</li>
+            </ul>
+
+            <h4>Phase 2: Double Down on Winner</h4>
+            <p>Once you identify winning pillar, create 3-5 variations within it:</p>
+            <ul>
+                <li>Different hooks, same structure</li>
+                <li>Different testimonials/stories</li>
+                <li>Different lengths (30s vs 60s)</li>
+            </ul>
+
+            <h4>Phase 3: Format Expansion</h4>
+            <p>Take winning scripts and adapt to other formats:</p>
+            <ul>
+                <li>Winning video → Banner copy</li>
+                <li>Winning banner → UGC script</li>
+                <li>Winning story → Quiz ad</li>
+            </ul>
+        </div>
+
+        <!-- TAB 3: CREATIVE RECOMMENDATIONS -->
+        <div id="creatives" class="tab-content">
+            <h2>Creative Recommendations</h2>
+            <p>Ready-to-use ad scripts and copy organized by pillar.</p>
+
+            <h3>PILLAR 1: Results in Advance</h3>
+
+            <div class="creative-card">
+                <h4>AD 1.1 - Video Script (30s) - "The $165K Story"</h4>
+                <div class="script-block">[HOOK - 0-3s]
+"She signed a $165,000 contract in three weeks."
+
+[PROBLEM - 3-10s]
+"Before that, she was doing everything right - vision boards, affirmations, working 12-hour days. Nothing was moving."
+
+[SHIFT - 10-20s]
+"Then she learned something that changed everything: Manifestation isn't about doing more. It's about becoming an energetic match for what you want."
+
+[CTA - 20-30s]
+"Regan Hillyer's free masterclass shows you exactly how. Link in bio."</div>
+                <div class="rationale">
+                    <div class="rationale-title">Why This Works:</div>
+                    Opens with specific dollar amount. Addresses "working hard but stuck" pain point. Introduces "energetic match" concept. Short and punchy.
+                </div>
+            </div>
+
+            <div class="creative-card">
+                <h4>AD 1.2 - Video Script (45s) - "Day 7 Manifestation"</h4>
+                <div class="script-block">[HOOK - 0-3s]
+"I manifested my goal on Day 7. Not Day 27. Day 7."
+
+[STORY - 3-20s]
+"I was stuck in my career. Financially blocked. I'd read all the books - The Secret, Abraham Hicks, everything. Nothing clicked.
+
+Then I started this program. By Day 7, money started showing up from sources I didn't even expect. I booked three weeks of work out of nowhere."
+
+[INSIGHT - 20-35s]
+"Here's what I learned: I had a frequency mismatch. My energy wasn't aligned with what I was trying to call in. Once I fixed that, everything shifted."
+
+[CTA - 35-45s]
+"Regan Hillyer teaches this in her free masterclass. I wish I'd found it years ago."</div>
+                <div class="rationale">
+                    <div class="rationale-title">Why This Works:</div>
+                    Uses real testimonial language. "Day 7" creates urgency. "Frequency mismatch" differentiates from basic LOA. UGC-style builds trust.
+                </div>
+            </div>
+
+            <div class="creative-card">
+                <h4>AD 1.3 - Banner Copy - "3X Income"</h4>
+                <div class="script-block">HEADLINE: "She manifested 3X her monthly income in 30 days"
+
+BODY: Before: Blocked. Stuck. Working harder with nothing to show for it.
+After: Light, confident, and watching money flow in from unexpected places.
+The difference? She stopped hustling and started aligning.
+
+CTA: Watch the free masterclass</div>
+                <div class="rationale">
+                    <div class="rationale-title">Why This Works:</div>
+                    "3X income" directly from testimonials. "Light, confident" exact words from story. "Stopped hustling, started aligning" addresses core pain.
+                </div>
+            </div>
+
+            <div class="creative-card">
+                <h4>AD 1.4 - Banner Copy - "From Debt to Abundance"</h4>
+                <div class="script-block">HEADLINE: "$50,000 in debt. Life savings wiped out. Then everything changed."
+
+BODY: She joined the program in "extreme desperation."
+Within weeks, her coaching business launched and income started flowing.
+This isn't about working harder. It's about removing what's blocking you.
+
+CTA: Free masterclass - Learn the method</div>
+                <div class="rationale">
+                    <div class="rationale-title">Why This Works:</div>
+                    Opens with specific pain point. "Extreme desperation" is exact language. Targets coaches specifically.
+                </div>
+            </div>
+
+            <h3>PILLAR 2: Main Trailer</h3>
+
+            <div class="creative-card">
+                <h4>AD 2.1 - Video Script (60s) - "The Manifesting Program Taking Over"</h4>
+                <div class="script-block">[HOOK - 0-5s]
+"There's a manifesting program that became #1 on Mindvalley out of 100+ programs. Here's why."
+
+[AUTHORITY - 5-15s]
+"Regan Hillyer was featured on the cover of Harper's Bazaar as the creator of the world's #1 manifestation method. CEOs pay her up to $1 million a year for private coaching."
+
+[CONTRAST - 15-30s]
+"But here's the crazy part - 10 years ago, she had $8 in her bank account. Evicted. Sleeping on a friend's couch.
+
+What changed? She discovered that manifesting isn't about vision boards and positive thinking. It's about rewiring your energetic frequency to match what you want."
+
+[PROGRAM - 30-50s]
+"Now she's put everything into a 27-day program. You'll learn how to clear the blocks you don't even know you have, collapse time so goals happen faster, and become the version of you that naturally attracts what you desire."
+
+[CTA - 50-60s]
+"Thousands of people are reporting life-changing results. See for yourself in the free masterclass."</div>
+                <div class="rationale">
+                    <div class="rationale-title">Why This Works:</div>
+                    "#1 on Mindvalley" creates social proof. Authority credentials. $8 → success contrast proven in VSL. "Blocks you don't even know you have" addresses unconscious limitations.
+                </div>
+            </div>
+
+            <div class="creative-card">
+                <h4>AD 2.2 - Video Script (30s) - "Not Your Average Manifesting"</h4>
+                <div class="script-block">[HOOK - 0-5s]
+"Forget everything you think you know about manifesting."
+
+[REFRAME - 5-15s]
+"Vision boards? Kindergarten stuff. Positive affirmations? That's maybe 20% of it.
+
+The other 80% is your mind, your energy, your frequency. And nobody's teaching that."
+
+[AUTHORITY - 15-25s]
+"Regan Hillyer figured this out and went from broke to building a $32 million business and 600 acres in Costa Rica."
+
+[CTA - 25-30s]
+"She's sharing her method free. Link below."</div>
+                <div class="rationale">
+                    <div class="rationale-title">Why This Works:</div>
+                    Pattern interrupt for people who've tried LOA. "80/20" resonates. "Kindergarten stuff" from actual script. Specific proof points.
+                </div>
+            </div>
+
+            <div class="creative-card">
+                <h4>AD 2.3 - Banner Copy - "Why This Is Different"</h4>
+                <div class="script-block">HEADLINE: Why 90% of manifesting advice doesn't work (and what does)
+
+BODY: You've read The Secret. You've tried affirmations. Still stuck?
+Here's what's missing: Your frequency isn't matched to what you want.
+The Art of Manifesting fixes that in 27 days.
+
+CTA: Watch free masterclass</div>
+                <div class="rationale">
+                    <div class="rationale-title">Why This Works:</div>
+                    Calls out "tried everything" crowd. "Still stuck?" validates experience. "27 days" concrete timeline.
+                </div>
+            </div>
+
+            <h3>PILLAR 3: Author Story</h3>
+
+            <div class="creative-card">
+                <h4>AD 3.1 - Video Script (60s) - "The Eviction Letter"</h4>
+                <div class="script-block">[HOOK - 0-5s]
+"I had 48 hours to get out. And $8.70 in my bank account."
+
+[STORY - 5-30s]
+"I was sitting in my apartment in Melbourne when a letter slid under the door. Eviction notice.
+
+I called my friend Theo. He let me sleep on his couch. He paid for my food. I sat there with my head in my hands thinking... how did I get here?
+
+I was working so hard. Hustling. Barely eating. Having 8 coffees a day just to keep going. And I was still broke."
+
+[SHIFT - 30-45s]
+"Then I met a mentor who said something that changed everything: 'Regan, you're putting all your energy in the wrong direction. It's 80% about your mind and your energetics. What are you doing about that?'
+
+That sent me on a completely different path."
+
+[RESULT - 45-55s]
+"Within one year, I went from $8.70 to over a million dollars. Before I was 23."
+
+[CTA - 55-60s]
+"I'm teaching everything I learned in a free masterclass. Link below."</div>
+                <div class="rationale">
+                    <div class="rationale-title">Why This Works:</div>
+                    Exact story from proven VSL. Specific details create authenticity. "80/20" insight is key transformation. Age qualifier adds impressiveness.
+                </div>
+            </div>
+
+            <div class="creative-card">
+                <h4>AD 3.2 - Video Script (30s) - "What CEOs Pay $1M For"</h4>
+                <div class="script-block">[HOOK - 0-3s]
+"CEOs pay this woman $1 million a year. For one thing."
+
+[REVEAL - 3-15s]
+"To help them manifest their goals faster.
+
+Regan Hillyer went from $8 in her bank account to building a $32 million business, 600 acres in Costa Rica, and her dream marriage - all using the same method."
+
+[OFFER - 15-25s]
+"Now she's teaching that method on Mindvalley. And right now, you can watch the masterclass free."
+
+[CTA - 25-30s]
+"Same principles. Zero cost. Link below."</div>
+                <div class="rationale">
+                    <div class="rationale-title">Why This Works:</div>
+                    "$1M" price anchor makes free masterclass irresistible. Lists multiple life areas. "Same principles. Zero cost." clear value prop.
+                </div>
+            </div>
+
+            <div class="creative-card">
+                <h4>AD 3.3 - Banner Copy - "The $8 Story"</h4>
+                <div class="script-block">HEADLINE: She had $8 in her bank account. Now she has 600 acres in Costa Rica.
+
+BODY: Regan Hillyer was evicted, broke, and sleeping on a friend's couch.
+One mentor showed her what she was doing wrong.
+Within a year, she made her first million. She was 22.
+
+CTA: Learn her method free</div>
+                <div class="rationale">
+                    <div class="rationale-title">Why This Works:</div>
+                    Extreme contrast stops scroll. "One mentor" implies simple shift. Age adds aspiration.
+                </div>
+            </div>
+
+            <h3>PILLAR 4: Video Testimonials</h3>
+
+            <div class="creative-card">
+                <h4>AD 4.1 - Video Script (45s) - "The Doctor's Story"</h4>
+                <div class="script-block">[HOOK - 0-3s]
+"I'm a doctor. And I was completely lost."
+
+[BEFORE - 3-15s]
+"Before this program, I was in a state of disarray. I knew what I wanted my life to look like, but I had no idea how to get there. I was just... stuck."
+
+[AFTER - 15-35s]
+"Thanks to this program, I've embraced the journey. I now confidently see my aspirations. I'm not just hoping anymore - I know it's coming.
+
+The tools Regan gives you... they actually work. Not in some vague, 'think positive' way. In a real, practical, I-can-feel-the-shift way."
+
+[CTA - 35-45s]
+"If you're feeling stuck like I was, just watch the free masterclass. It changed everything for me."</div>
+                <div class="rationale">
+                    <div class="rationale-title">Why This Works:</div>
+                    "Doctor" = credibility. "Disarray" and "stuck" exact language. Addresses skeptics: "real, practical."
+                </div>
+            </div>
+
+            <div class="creative-card">
+                <h4>AD 4.2 - Video Script (45s) - "The 78-Year-Old"</h4>
+                <div class="script-block">[HOOK - 0-5s]
+"I'm 78 years old. Everyone told me to retire. I had a different idea."
+
+[STORY - 5-25s]
+"People were making me feel old. Like my dreams had an expiration date.
+
+Then I found Regan's program. And something shifted. Instead of slowing down, I started preparing to open my own vintage marketplace.
+
+At 78, I'm building a new business. And I've never felt more alive."
+
+[INSIGHT - 25-40s]
+"Here's what I learned: It's never too late to manifest something new. Your desires don't have an age limit."
+
+[CTA - 40-45s]
+"Watch the free masterclass. Your next chapter is waiting."</div>
+                <div class="rationale">
+                    <div class="rationale-title">Why This Works:</div>
+                    Expands perceived audience. Challenges "too old" limiting belief. Emotionally powerful.
+                </div>
+            </div>
+
+            <div class="creative-card">
+                <h4>AD 4.3 - Video Script (30s) - "The Relationship Shift"</h4>
+                <div class="script-block">[HOOK - 0-3s]
+"My relationship with my husband and kids? It was falling apart."
+
+[BEFORE - 3-12s]
+"I struggled with depression and anxiety for years. The anger inside me was destroying everything I cared about."
+
+[AFTER - 12-25s]
+"This program didn't just teach me manifesting. It taught me how to release what was blocking me. Now my relationships are healthier than they've ever been."
+
+[CTA - 25-30s]
+"It's not just about money. It's about your whole life. Free masterclass below."</div>
+                <div class="rationale">
+                    <div class="rationale-title">Why This Works:</div>
+                    Targets relationship outcomes. Real story. Expands beyond "manifesting = money."
+                </div>
+            </div>
+
+            <div class="creative-card">
+                <h4>AD 4.4 - Banner Copy - "The Healing Story"</h4>
+                <div class="script-block">HEADLINE: "I was given a year to live. That was 13 months ago."
+
+BODY: She threw herself into self-healing. Meditation. Frequencies. Nothing was working.
+Then she found this program. And she started to heal.
+"It took me to levels I couldn't find alone."
+
+CTA: Watch the free masterclass</div>
+                <div class="rationale">
+                    <div class="rationale-title">Why This Works:</div>
+                    Most dramatic testimonial. Shows health application. Exact quote.
+                </div>
+            </div>
+
+            <div class="creative-card">
+                <h4>AD 4.5 - Banner Copy - "The UNESCO Story"</h4>
+                <div class="script-block">HEADLINE: "I manifested speaking at UNESCO in Paris"
+
+BODY: Her dream was to be a voice for students who were struggling.
+After starting the program, she was invited to the UNESCO conference.
+"The meditations and manifestation work made it happen."
+
+CTA: What will you manifest?</div>
+                <div class="rationale">
+                    <div class="rationale-title">Why This Works:</div>
+                    Unique, impressive outcome. Shows purpose/impact goals. Invites personalization.
+                </div>
+            </div>
+
+            <h3>PILLAR 5: Technique</h3>
+
+            <div class="creative-card">
+                <h4>AD 5.1 - Video Script (45s) - "The Frequency Mismatch"</h4>
+                <div class="script-block">[HOOK - 0-5s]
+"Here's why your manifestations aren't working."
+
+[PROBLEM - 5-20s]
+"It's called the Broken Radio Syndrome.
+
+You know when you're trying to tune a radio and you can't get the signal? It's scratchy, horrible, you want to turn it off?
+
+That's what's happening with your manifestations. There's a frequency mismatch between you and what you're trying to attract."
+
+[SOLUTION - 20-35s]
+"You have limiting beliefs, stuck emotions, and patterns you're not even aware of. They're blocking the signal.
+
+The solution isn't to do more. It's to tune your inner frequency to match what you want."
+
+[CTA - 35-45s]
+"Regan Hillyer teaches exactly how to do this. Free masterclass, link below."</div>
+                <div class="rationale">
+                    <div class="rationale-title">Why This Works:</div>
+                    "Broken Radio" memorable framework. Visual analogy. "Patterns you're not aware of" addresses unconscious blocks.
+                </div>
+            </div>
+
+            <div class="creative-card">
+                <h4>AD 5.2 - Video Script (45s) - "The Identity Mismatch"</h4>
+                <div class="script-block">[HOOK - 0-5s]
+"You don't get in life what you DO. You get who you choose to BE."
+
+[PROBLEM - 5-20s]
+"Think about it. If we got what we did, everyone working 12-hour days would be living their dream life.
+
+That's not the reality.
+
+The problem is an identity mismatch. You're working hard, but you're showing up as the old version of you."
+
+[SOLUTION - 20-35s]
+"What if you could import information from your future self? Access the version of you from 5, 10, 20 years ahead - and bring that energy into now?"
+
+[CTA - 35-45s]
+"That's what Regan Hillyer teaches. It's why her students manifest so fast. Free masterclass below."</div>
+                <div class="rationale">
+                    <div class="rationale-title">Why This Works:</div>
+                    Core concept from proven scripts. "Import from future" distinctive. Explains why hard work fails.
+                </div>
+            </div>
+
+            <div class="creative-card">
+                <h4>AD 5.3 - Video Script (30s) - "80/20 Manifesting"</h4>
+                <div class="script-block">[HOOK - 0-3s]
+"Manifesting is 80% internal. 20% action."
+
+[INSIGHT - 3-18s]
+"Everyone's obsessed with the action - the hustle, the grind, the 5am routines.
+
+But that's only 20% of your results.
+
+The other 80%? Your mind. Your energy. Your frequency. Fix that, and the action becomes effortless."
+
+[CTA - 18-30s]
+"Regan Hillyer's free masterclass shows you how. Stop grinding. Start aligning."</div>
+                <div class="rationale">
+                    <div class="rationale-title">Why This Works:</div>
+                    "80/20" memorable and counterintuitive. Challenges hustle culture. "Stop grinding. Start aligning." sticky tagline.
+                </div>
+            </div>
+
+            <div class="creative-card">
+                <h4>AD 5.4 - Video Script (30s) - "Why Affirmations Don't Work"</h4>
+                <div class="script-block">[HOOK - 0-3s]
+"Affirmations don't work. Here's why."
+
+[PROBLEM - 3-15s]
+"You can say 'I am abundant' a thousand times. But if your unconscious is programmed for scarcity, nothing changes.
+
+Your logical mind says one thing. Your energy says another. That's the mismatch."
+
+[SOLUTION - 15-25s]
+"You have to rewire at the energetic level. That's what actually shifts your reality."
+
+[CTA - 25-30s]
+"Learn how in the free masterclass. Link below."</div>
+                <div class="rationale">
+                    <div class="rationale-title">Why This Works:</div>
+                    Provocative for affirmation-triers. Explains gap between trying and succeeding. "Rewire at energetic level" differentiates.
+                </div>
+            </div>
+
+            <div class="creative-card">
+                <h4>AD 5.5 - Banner Copy - "Collapse Time"</h4>
+                <div class="script-block">HEADLINE: What if your 5-year goal could happen in 6 months?
+
+BODY: Most people wait years to evolve into the person who can achieve their dreams.
+But what if you could collapse time? Import information from your future self into now?
+That's the skill Regan Hillyer teaches.
+
+CTA: Free masterclass - Learn to bend time</div>
+                <div class="rationale">
+                    <div class="rationale-title">Why This Works:</div>
+                    "Collapse time" unique concept. Appeals to impatience. "Bend time" intriguing.
+                </div>
+            </div>
+
+            <div class="creative-card">
+                <h4>AD 5.6 - Banner Copy - "The Missing Piece"</h4>
+                <div class="script-block">HEADLINE: You've read The Secret. You've tried vision boards. What's missing?
+
+BODY: The missing piece isn't more action. It's your frequency.
+When there's a mismatch between your energy and what you want, nothing moves.
+Fix the frequency. Watch everything shift.
+
+CTA: Free masterclass - Find your missing piece</div>
+                <div class="rationale">
+                    <div class="rationale-title">Why This Works:</div>
+                    Addresses "tried everything" crowd. "Missing piece" language from testimonials. Simple problem → solution.
+                </div>
+            </div>
+
+            <h3>BONUS: Quiz Funnel Ads</h3>
+
+            <div class="creative-card">
+                <h4>Quiz AD 1 - "What's Blocking You?"</h4>
+                <div class="script-block">HEADLINE: What's secretly blocking your manifestations?
+
+BODY: Take the 2-minute quiz to discover your #1 manifestation block.
+Is it a frequency mismatch? An identity gap? Or something deeper?
+Find out - then learn how to clear it.
+
+CTA: Take the free quiz</div>
+            </div>
+
+            <div class="creative-card">
+                <h4>Quiz AD 2 - "Manifestation Type"</h4>
+                <div class="script-block">HEADLINE: What's your manifestation style?
+
+BODY: Some people manifest through vision. Others through feeling. Others through action.
+Knowing your style changes everything.
+Take the 60-second quiz to find yours.
+
+CTA: Discover your style</div>
+            </div>
+
+            <div class="creative-card">
+                <h4>Quiz AD 3 - "Ready to Manifest?"</h4>
+                <div class="script-block">HEADLINE: How ready are you to manifest your biggest goal?
+
+BODY: Answer 5 questions to find out what's in your way - and what to do about it.
+Based on the method that made Regan Hillyer's program #1 on Mindvalley.
+
+CTA: Take the quiz</div>
+            </div>
+
+            <h3>Recommended Testing Order</h3>
+
+            <div class="highlight-box">
+                <h4>Phase 1: Test Pillars (Week 1)</h4>
+                <p>Run one ad from each pillar to identify winning angle:</p>
+                <ol>
+                    <li><strong>Results:</strong> AD 1.1 "$165K Story"</li>
+                    <li><strong>Technique:</strong> AD 5.3 "80/20 Manifesting"</li>
+                    <li><strong>Author:</strong> AD 3.1 "Eviction Letter"</li>
+                </ol>
+            </div>
+
+            <div class="highlight-box">
+                <h4>Phase 2: Scale Winner (Week 2-3)</h4>
+                <p>Create 3-5 variations of winning pillar:</p>
+                <ul>
+                    <li>If Results wins → More testimonial numbers</li>
+                    <li>If Technique wins → More educational hooks</li>
+                    <li>If Author wins → Shorter story cuts</li>
+                </ul>
+            </div>
+
+            <div class="highlight-box">
+                <h4>Phase 3: Format Expansion (Week 4+)</h4>
+                <ul>
+                    <li>Winning video → Banner versions</li>
+                    <li>Winning hook → UGC script</li>
+                    <li>Add quiz ads for lead qualification</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openTab(evt, tabName) {
+            var i, tabcontent, tablinks;
+
+            tabcontent = document.getElementsByClassName("tab-content");
+            for (i = 0; i < tabcontent.length; i++) {
+                tabcontent[i].classList.remove("active");
+            }
+
+            tablinks = document.getElementsByClassName("tab-btn");
+            for (i = 0; i < tablinks.length; i++) {
+                tablinks[i].classList.remove("active");
+            }
+
+            document.getElementById(tabName).classList.add("active");
+            evt.currentTarget.classList.add("active");
+        }
+    </script>
+</body>
+</html>
